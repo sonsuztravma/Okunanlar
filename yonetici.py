@@ -71,31 +71,56 @@ def guncelleme_sureci(csv_dosya_yolu=None, eleven_secili_kitaplar=None, tek_kita
         # 1. Storytel CSV İçe Aktarma
         if csv_dosya_yolu:
             log(f"CSV okunuyor: {os.path.basename(csv_dosya_yolu)}")
-            with open(csv_dosya_yolu, encoding='utf-8-sig', newline='') as f:
-                for r in csv.DictReader(f):
-                    isbn = (r.get('Kitap ISBN') or '').strip()
-                    if not isbn: continue
-                    h = (r.get('Kitap Süresi') or '0:0:0').split(':')
-                    sn = int(h[0]) * 3600 + int(h[1]) * 60 + int(h[2]) if len(h) == 3 else 0
-                    baslik = (r.get('Kitap adı') or '').strip()
-                    ilerleme = round(float((r.get('Ayraç konumu') or '0').strip().strip('%').replace(',', '.') or 0))
-                    baslangic = (r.get('Başlangıç tarihi') or '')[:10]
-                    son = (r.get('Son ayraç ekleme tarihi') or '')[:10]
-                    
-                    if isbn in mevcut_havuz:
-                        mevcut_havuz[isbn]['sure_sn'] = sn or mevcut_havuz[isbn].get('sure_sn', 0)
-                        mevcut_havuz[isbn]['ilerleme'] = ilerleme
-                        if son: mevcut_havuz[isbn]['son_dinleme'] = son
-                    else:
-                        yeni_kitaplar.append({
-                            'isbn': isbn,
-                            'baslik_csv': baslik,
-                            'sure_sn': sn,
-                            'ilerleme': ilerleme,
-                            'format': r.get('Format', 'Sesli Kitap'),
-                            'baslangic': baslangic,
-                            'son_dinleme': son
-                        })
+            icerik_metin = None
+            for enc in ['utf-8-sig', 'utf-8', 'cp1254', 'latin5', 'iso-8859-9']:
+                try:
+                    with open(csv_dosya_yolu, 'r', encoding=enc) as f:
+                        icerik_metin = f.read()
+                    break
+                except Exception:
+                    continue
+            if not icerik_metin:
+                raise ValueError("CSV dosyası okunamadı veya dosya boş.")
+
+            # Otomatik ayraç tespiti (, veya ;)
+            ilk_satir = icerik_metin.splitlines()[0] if icerik_metin.splitlines() else ""
+            ayrac = ';' if (ilk_satir.count(';') > ilk_satir.count(',')) else ','
+
+            import io
+            reader = csv.DictReader(io.StringIO(icerik_metin), delimiter=ayrac)
+            csv_toplam = 0
+            for r in reader:
+                r = {str(k).strip(): (str(v).strip() if v is not None else '') for k, v in r.items() if k}
+                isbn = (r.get('Kitap ISBN') or r.get('Book ISBN') or r.get('ISBN') or r.get('isbn') or '').strip()
+                if not isbn: continue
+                csv_toplam += 1
+                sure_raw = (r.get('Kitap Süresi') or r.get('Book Duration') or r.get('Süre') or '0:0:0').strip()
+                h = sure_raw.split(':')
+                sn = int(h[0]) * 3600 + int(h[1]) * 60 + int(h[2]) if len(h) == 3 else 0
+                baslik = (r.get('Kitap adı') or r.get('Book title') or r.get('Title') or r.get('Başlık') or '').strip()
+                ayrac_str = (r.get('Ayraç konumu') or r.get('Bookmark position') or '0').strip().strip('%').replace(',', '.')
+                try:
+                    ilerleme = round(float(ayrac_str or 0))
+                except:
+                    ilerleme = 0
+                baslangic = (r.get('Başlangıç tarihi') or r.get('Start date') or '')[:10]
+                son = (r.get('Son ayraç ekleme tarihi') or r.get('Last bookmark date') or '')[:10]
+
+                if isbn in mevcut_havuz:
+                    mevcut_havuz[isbn]['sure_sn'] = sn or mevcut_havuz[isbn].get('sure_sn', 0)
+                    mevcut_havuz[isbn]['ilerleme'] = ilerleme
+                    if son: mevcut_havuz[isbn]['son_dinleme'] = son
+                else:
+                    yeni_kitaplar.append({
+                        'isbn': isbn,
+                        'baslik_csv': baslik,
+                        'sure_sn': sn,
+                        'ilerleme': ilerleme,
+                        'format': r.get('Format', 'Sesli Kitap'),
+                        'baslangic': baslangic,
+                        'son_dinleme': son
+                    })
+            log(f"CSV'de {csv_toplam} kitap tarandı ({len(yeni_kitaplar)} yeni kitap tespit edildi).")
 
         # 2. ElevenReader Seçili ve Düzenlenmiş Kitaplar
         if eleven_secili_kitaplar:
@@ -396,7 +421,7 @@ def csv_yukle():
     if 'dosya' not in request.files:
         return jsonify({"hata": "Dosya seçilmedi."}), 400
     dosya = request.files['dosya']
-    if not dosya.filename.endswith('.csv'):
+    if not dosya.filename.lower().endswith('.csv'):
         return jsonify({"hata": "Lütfen geçerli bir .csv dosyası yükleyin."}), 400
     
     hedef = os.path.join(KOK_DIZIN, f"yuklenen_{int(time.time())}.csv")
@@ -654,7 +679,7 @@ HTML_TEMPLATE = """
   <div class="kart">
     <h2>📁 Storytel CSV Dosyası Yükle (.csv)</h2>
     <p>Storytel'den aldığınız yeni bir CSV dosyasını seçin. <strong>Önceki kitaplarınız asla silinmez</strong>; yeni kitaplar mevcut arşive eklenir.</p>
-    <form id="csvForm">
+    <form id="csvForm" action="javascript:void(0);" onsubmit="csvYukleFormuGonder(event)">
       <div class="form-grup">
         <input type="file" id="csvDosya" accept=".csv" required>
       </div>
@@ -934,8 +959,8 @@ async function secilenleriAktar() {
 }
 
 // Storytel CSV Formu
-document.getElementById('csvForm').onsubmit = async (e) => {
-  e.preventDefault();
+async function csvYukleFormuGonder(e) {
+  if (e) e.preventDefault();
   const fileInput = document.getElementById('csvDosya');
   if (!fileInput.files.length) {
     alert("Lütfen önce bir .csv dosyası seçin.");
@@ -977,7 +1002,8 @@ document.getElementById('csvForm').onsubmit = async (e) => {
     if (geriBildirim) geriBildirim.textContent = "Bağlantı hatası: " + err;
     if (kontrolTimer) { clearInterval(kontrolTimer); kontrolTimer = null; }
   }
-};
+}
+document.getElementById('csvForm').onsubmit = csvYukleFormuGonder;
 
 // Tek Kitap Formu
 document.getElementById('tekKitapForm').onsubmit = async (e) => {
@@ -1016,7 +1042,7 @@ document.getElementById('pskDocxDosya').onchange = async (e) => {
   if (data.hata) {
     alert(data.hata);
   } else if (data.satirlar) {
-    document.getElementById('pskMetin').value = data.satirlar.join('\n');
+    document.getElementById('pskMetin').value = data.satirlar.join('\\n');
   }
 };
 

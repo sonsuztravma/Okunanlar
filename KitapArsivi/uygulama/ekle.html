@@ -202,6 +202,7 @@
       </a>
     </div>
     <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+      <a href="http://localhost:3000" target="_blank" class="arac-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:#818cf8;font-weight:700;" title="Anna's Archive Kitap İndirici">📥 Kitap İndirici</a>
       <a href="index.html" class="arac-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">📖 Kütüphaneye Dön</a>
       <button id="temaBtn" class="tema-btn" title="Temayı değiştir">☀️ Gündüz</button>
     </div>
@@ -222,6 +223,17 @@
       <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" style="flex:1;padding:8px 12px;border-radius:8px;border:1px solid var(--kenar);background:var(--panel);color:var(--yazi);font-size:0.85rem;">
       <button type="button" class="buton-vurgu" style="padding:8px 16px;font-size:0.85rem;" onclick="tokenKaydet()">Kaydet</button>
     </div>
+  </div>
+
+  <!-- Storytel CSV Dosyası Yükleme -->
+  <div class="kart-panel">
+    <h2>📁 Storytel CSV Dosyası Yükle (.csv)</h2>
+    <p>Storytel'den aldığınız dinleme geçmişi CSV dosyasını seçin. Kütüphanedeki mevcut kitaplarınız korunur; yeni dinlenen kitaplar otomatik olarak eklenir ve ilerleme durumları eşitlenir.</p>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input type="file" id="storytelCsvDosya" accept=".csv" style="flex:1;padding:8px 12px;border-radius:8px;border:1px solid var(--kenar);background:var(--panel2);color:var(--yazi);font-size:0.85rem;">
+      <button type="button" id="csvIceAktarBtn" class="buton-vurgu" style="padding:9px 18px;font-size:0.88rem;" onclick="storytelCsvYukle()">İçe Aktar</button>
+    </div>
+    <div id="csvDurum" style="margin-top:10px;font-size:0.85rem;color:var(--vurgu-acik);display:none;"></div>
   </div>
 
   <!-- Hızlı Arama & Otomatik Doldurma (OpenLibrary) -->
@@ -473,6 +485,237 @@ function formaAktar() {
   if (bulunanArama.sayfa) document.getElementById('sayfa').value = bulunanArama.sayfa;
   if (bulunanArama.kapak_url) document.getElementById('kapak_url').value = bulunanArama.kapak_url;
   bildirimGoster('Bilgiler forma aktarıldı!');
+}
+
+// Storytel CSV Yükleme ve İçe Aktarma
+async function storytelCsvYukle() {
+  const fileInput = document.getElementById('storytelCsvDosya');
+  if (!fileInput.files.length) {
+    alert("Lütfen önce bir Storytel .csv dosyası seçin.");
+    return;
+  }
+  const file = fileInput.files[0];
+  const btn = document.getElementById('csvIceAktarBtn');
+  const durum = document.getElementById('csvDurum');
+  btn.disabled = true;
+  btn.textContent = "⏳ İnceleniyor...";
+  durum.style.display = 'block';
+  durum.textContent = "CSV dosyası okunuyor...";
+
+  // 1. Eğer yerel Flask yöneticisi üzerinden açılmışsa doğrudan /csv-yukle uç noktasına gönder
+  if (window.location.port === "5000" || window.location.port === "5050") {
+    try {
+      const formData = new FormData();
+      formData.append('dosya', file);
+      const res = await fetch('/csv-yukle', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.hata) {
+        alert("Hata: " + data.hata);
+        durum.textContent = "Hata: " + data.hata;
+      } else {
+        durum.textContent = "İşlem başladı: Kitaplar taranıyor...";
+        alert(data.mesaj || "CSV yükleme süreci yerel sunucuda başlatıldı!");
+        window.location.href = "/";
+      }
+    } catch (err) {
+      alert("Yerel sunucuya aktarılamadı: " + err);
+      durum.textContent = "Bağlantı hatası: " + err;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "İçe Aktar";
+    }
+    return;
+  }
+
+  // 2. Online / GitHub Pages modunda çalışıyorsa istemci tarafında parse et ve GitHub'a kaydet
+  const token = localStorage.getItem('okunanlar_gh_token');
+  if (!token) {
+    alert("Online ortamda kütüphanenizi güncelleyebilmek için lütfen yukarıdaki alana GitHub Kişisel Erişim Tokenınızı (PAT) kaydedin!");
+    document.getElementById('ghToken').focus();
+    btn.disabled = false;
+    btn.textContent = "İçe Aktar";
+    durum.style.display = 'none';
+    return;
+  }
+
+  try {
+    const text = await file.text();
+    const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+    if (!lines.length) throw new Error("CSV dosyası boş.");
+
+    // Ayraç tespiti
+    const delim = lines[0].includes(';') ? ';' : ',';
+
+    function parseCSVLine(line) {
+      const values = [];
+      let cur = '';
+      let insideQuote = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"') {
+          if (insideQuote && line[i+1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            insideQuote = !insideQuote;
+          }
+        } else if (c === delim && !insideQuote) {
+          values.push(cur.trim());
+          cur = '';
+        } else {
+          cur += c;
+        }
+      }
+      values.push(cur.trim());
+      return values;
+    }
+
+    const headers = parseCSVLine(lines[0]);
+    const getIdx = (keys) => headers.findIndex(h => keys.some(k => h.toLowerCase().includes(k.toLowerCase())));
+    const isbnIdx = getIdx(['Kitap ISBN', 'Book ISBN', 'isbn']);
+    const baslikIdx = getIdx(['Kitap adı', 'Book title', 'title', 'başlık']);
+    const sureIdx = getIdx(['Kitap Süresi', 'Book Duration', 'duration', 'süre']);
+    const ayracIdx = getIdx(['Ayraç konumu', 'Bookmark position', 'ayraç']);
+    const formatIdx = getIdx(['Format']);
+    const baslangicIdx = getIdx(['Başlangıç tarihi', 'Start date']);
+    const sonIdx = getIdx(['Son ayraç ekleme tarihi', 'Last bookmark']);
+
+    if (isbnIdx === -1 && baslikIdx === -1) {
+      throw new Error("Geçerli Storytel sütunları (Kitap ISBN / Kitap adı) bulunamadı.");
+    }
+
+    durum.textContent = "GitHub'daki mevcut kütüphane alınıyor...";
+    const repo = 'sonsuztravma/Okunanlar';
+    const getRes = await fetch(`https://api.github.com/repos/${repo}/contents/veri.js`, {
+      headers: {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github.v3+json'
+      }
+    });
+    if (!getRes.ok) throw new Error(`GitHub veri.js alınamadı (${getRes.status}).`);
+    const fileData = await getRes.json();
+    const sha = fileData.sha;
+    const rawContent = decodeURIComponent(escape(atob(fileData.content.replace(/\n/g, ''))));
+    const prefix = 'window.KITAPLIK = ';
+    let liste = [];
+    if (rawContent.includes(prefix)) {
+      liste = JSON.parse(rawContent.split(prefix)[1].replace(/;\s*$/, ''));
+    } else {
+      throw new Error('veri.js formatı geçerli bulunamadı.');
+    }
+
+    const mevcutMap = new Map();
+    liste.forEach((k, idx) => {
+      if (k.isbn) mevcutMap.set(String(k.isbn).trim(), idx);
+    });
+
+    let yeniEklenen = 0;
+    let guncellenen = 0;
+    const bugun = new Date().toISOString().slice(0, 10);
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = parseCSVLine(lines[i]);
+      const isbn = isbnIdx >= 0 ? cols[isbnIdx] : '';
+      const baslik = baslikIdx >= 0 ? cols[baslikIdx] : '';
+      if (!isbn && !baslik) continue;
+
+      const sureRaw = sureIdx >= 0 ? cols[sureIdx] : '0:0:0';
+      const sp = sureRaw.split(':');
+      let sureSn = 0;
+      if (sp.length === 3) {
+        sureSn = parseInt(sp[0] || 0) * 3600 + parseInt(sp[1] || 0) * 60 + parseInt(sp[2] || 0);
+      }
+      const ayracRaw = ayracIdx >= 0 ? cols[ayracIdx].replace('%', '').replace(',', '.').trim() : '0';
+      const ilerleme = Math.round(parseFloat(ayracRaw) || 0);
+      const baslangic = baslangicIdx >= 0 ? (cols[baslangicIdx] || '').slice(0, 10) : bugun;
+      const son = sonIdx >= 0 ? (cols[sonIdx] || '').slice(0, 10) : bugun;
+      const format = formatIdx >= 0 ? cols[formatIdx] : 'Sesli Kitap';
+
+      const key = isbn || ('ST_' + baslik);
+      if (mevcutMap.has(key)) {
+        const idx = mevcutMap.get(key);
+        if (sureSn) liste[idx].sure_sn = sureSn;
+        liste[idx].ilerleme = ilerleme;
+        if (son) liste[idx].son_dinleme = son;
+        guncellenen++;
+      } else {
+        const yeniKitap = {
+          isbn: isbn || ('ST_' + Date.now().toString(36).toUpperCase()),
+          baslik: baslik,
+          orijinal_baslik: '',
+          yazar: 'Storytel Dinleme',
+          anlatici: '',
+          ceviren: '',
+          sesli_yayinci: '',
+          yayinevi: '',
+          basili_isbn: isbn,
+          yayin_yili: null,
+          sesli_tarih: baslangic || bugun,
+          sayfa: null,
+          sayfa_tahmini: false,
+          sure_sn: sureSn,
+          ilerleme: ilerleme,
+          baslangic: baslangic || bugun,
+          son_dinleme: son || bugun,
+          dinleme_yili: new Date().getFullYear(),
+          kategori: 'Genel',
+          alt_kategori: 'Storytel',
+          etiketler: ['Storytel'],
+          seri: null,
+          akademik: false,
+          psk_kitap: false,
+          storytel_kitap: true,
+          sesli_kitap: true,
+          dil: 'tr',
+          puan: null,
+          puan_sayisi: null,
+          ozet: '',
+          tanitim: '',
+          kapak_sesli: null,
+          kapak_basili: null,
+          kaynak_storytel: true,
+          kaynak_kitapyurdu: null
+        };
+        liste.push(yeniKitap);
+        mevcutMap.set(key, liste.length - 1);
+        yeniEklenen++;
+      }
+    }
+
+    durum.textContent = `İşleniyor: ${yeniEklenen} yeni kitap, ${guncellenen} dinleme güncellemesi... GitHub'a yazılıyor...`;
+
+    const yeniIcerikStr = 'window.KITAPLIK = ' + JSON.stringify(liste, null, 2) + ';\n';
+    const yeniBase64 = btoa(unescape(encodeURIComponent(yeniIcerikStr)));
+
+    const putRes = await fetch(`https://api.github.com/repos/${repo}/contents/veri.js`, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `token ${token}`,
+        'Content-Type': 'application/json',
+        'Accept': 'application/vnd.github.v3+json'
+      },
+      body: JSON.stringify({
+        message: `feat(storytel): CSV içe aktarma (${yeniEklenen} yeni, ${guncellenen} güncellendi)`,
+        content: yeniBase64,
+        sha: sha
+      })
+    });
+
+    if (!putRes.ok) {
+      const errData = await putRes.json();
+      throw new Error(`GitHub kaydetme hatası: ${errData.message || putRes.status}`);
+    }
+
+    durum.textContent = `✓ Başarılı: ${yeniEklenen} yeni kitap eklendi, ${guncellenen} kitap güncellendi!`;
+    alert(`CSV İçe Aktarma Başarılı!\n\n${yeniEklenen} yeni kitap kütüphaneye eklendi.\n${guncellenen} mevcut kitabın dinleme ve süre bilgisi güncellendi.\n\nGitHub Pages birkaç dakika içinde güncellenecektir.`);
+    fileInput.value = '';
+  } catch (err) {
+    alert("CSV içe aktarma hatası: " + err.message);
+    durum.textContent = "Hata: " + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "İçe Aktar";
+  }
 }
 
 // GitHub'a Commit Etme
