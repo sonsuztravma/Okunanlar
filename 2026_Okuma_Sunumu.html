@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>2026 Okuma ve Dinleme Yolculuğu — Yıl Sonu Sunumu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E0D0B;
+    --bg-2: #161411;
+    --card: #1C1915;
+    --card-2: #24201B;
+    --border: rgba(226, 179, 90, 0.20);
+    --border-soft: rgba(246, 241, 231, 0.09);
+    --text: #F6F1E7;
+    --muted: #B7AC9A;
+    --dim: #7F7567;
+    --gold: #E2B35A;
+    --gold-soft: rgba(226, 179, 90, 0.14);
+    --terra: #D96B43;
+    --teal: #4DA89B;
+    --burg: #B84A62;
+    --violet: #8E7CC3;
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --bar-h: 58px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* subtle ambient background */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 45% at 85% 15%, rgba(226, 179, 90, 0.07), transparent 65%),
+      radial-gradient(ellipse 50% 45% at 12% 85%, rgba(217, 107, 67, 0.06), transparent 65%);
+    pointer-events: none; z-index: 0;
+  }
+
+  #deck {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - var(--bar-h));
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    padding: 32px 48px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(32px) scale(0.985);
+    pointer-events: none;
+    transition: opacity 0.42s cubic-bezier(.22,.61,.36,1), transform 0.42s cubic-bezier(.22,.61,.36,1);
+    overflow-y: auto;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+    z-index: 2;
+  }
+  .slide.prev {
+    opacity: 0;
+    transform: translateX(-32px) scale(0.985);
+  }
+
+  .slide-inner {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before {
+    content: ''; width: 22px; height: 1px; background: var(--gold);
+  }
+
+  h1.hero-title {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4.6vw, 60px);
+    line-height: 1.06;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.015em;
+  }
+  h1.hero-title span { color: var(--gold); font-style: italic; font-weight: 600; }
+
+  h2.slide-title {
+    font-family: var(--serif);
+    font-size: clamp(24px, 2.7vw, 36px);
+    line-height: 1.15;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .slide-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+    max-width: 780px;
+    line-height: 1.5;
+  }
+
+  .card {
+    background: linear-gradient(155deg, rgba(28,25,21,0.96), rgba(20,18,15,0.96));
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  }
+  .card.gold-border { border-color: var(--border); }
+  .card-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(246,241,231,0.08);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .pill.gold { background: rgba(226,179,90,0.18); color: var(--gold); border: 1px solid rgba(226,179,90,0.35); }
+  .pill.teal { background: rgba(77,168,155,0.18); color: #7AD1C4; border: 1px solid rgba(77,168,155,0.35); }
+  .pill.terra { background: rgba(217,107,67,0.18); color: #F0936F; border: 1px solid rgba(217,107,67,0.35); }
+
+  /* === SLIDE 1 HERO === */
+  .slide-hero {
+    padding: 0;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0E0D0B 0%, #1B1512 50%, #0E0D0B 100%);
+    z-index: 0;
+  }
+  .hero-mosaic {
+    position: absolute; inset: -24px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 10px;
+    transform: rotate(-4deg) scale(1.12);
+    filter: blur(2.5px) brightness(0.32) saturate(0.85);
+    opacity: 0.72;
+  }
+  .mosaic-tile { border-radius: 6px; overflow: hidden; background: #1C1915; }
+  .mosaic-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-stars {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.65;
+  }
+  .hero-vignette {
+    position: absolute; inset: 0;
+    background: linear-gradient(95deg, rgba(14,13,11,0.92) 0%, rgba(14,13,11,0.72) 52%, rgba(14,13,11,0.45) 100%);
+    z-index: 1;
+  }
+  .hero-layout {
+    position: relative; z-index: 2;
+    width: 100%; max-width: 1320px; margin: 0 auto;
+    padding: 36px 52px;
+    display: grid; grid-template-columns: 1.15fr 0.85fr;
+    align-items: center; gap: 36px;
+  }
+  .hero-desc {
+    margin-top: 16px;
+    font-size: 16px; line-height: 1.65;
+    color: var(--muted);
+    max-width: 560px;
+  }
+  .hero-kpis {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px; margin-top: 28px;
+  }
+  .hero-kpi {
+    background: rgba(22,20,17,0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(226,179,90,0.30);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .hero-kpi .val {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .hero-kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 3px; letter-spacing: 0.04em; }
+
+  .cover-fan {
+    position: relative; height: 340px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fan-card {
+    position: absolute;
+    width: 158px; height: 238px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 22px 44px rgba(0,0,0,0.62);
+    border: 1px solid rgba(226,179,90,0.4);
+    transition: transform 0.35s ease;
+    background: var(--card);
+  }
+  .fan-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fan-0 { transform: translateX(-115px) translateY(22px) rotate(-16deg) scale(0.86); z-index: 1; }
+  .fan-1 { transform: translateX(-58px) translateY(8px) rotate(-8deg) scale(0.93); z-index: 2; }
+  .fan-2 { transform: translateX(0) translateY(-6px) rotate(0deg) scale(1.04); z-index: 5; border-color: var(--gold); }
+  .fan-3 { transform: translateX(58px) translateY(8px) rotate(8deg) scale(0.93); z-index: 3; }
+  .fan-4 { transform: translateX(115px) translateY(22px) rotate(16deg) scale(0.86); z-index: 2; }
+  .fan-card:hover { transform: translateY(-20px) rotate(0deg) scale(1.08); z-index: 10; }
+
+  /* === SLIDE 2 KPIs === */
+  .kpi-grid-6 {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .kpi-card {
+    background: linear-gradient(155deg, rgba(28,25,21,0.96), rgba(19,17,14,0.96));
+    border: 1px solid var(--border-soft);
+    border-top: 3px solid var(--gold);
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .kpi-card.terra { border-top-color: var(--terra); }
+  .kpi-card.teal { border-top-color: var(--teal); }
+  .kpi-card.violet { border-top-color: var(--violet); }
+  .kpi-card.burg { border-top-color: var(--burg); }
+  .kpi-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .kpi-num {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    color: var(--text);
+    margin: 8px 0 6px;
+    line-height: 1.05;
+  }
+  .kpi-num span { font-size: 0.52em; color: var(--gold); font-family: var(--sans); font-weight: 500; }
+  .kpi-sub { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .kpi-sub strong { color: var(--text); }
+
+  .source-bar-wrap {
+    margin-top: 4px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .source-bar {
+    width: 100%; height: 22px; border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden; display: flex;
+    border: 1px solid var(--border-soft);
+  }
+  .source-seg-st { background: linear-gradient(90deg, #E2B35A, #D99B3D); height: 100%; }
+  .source-seg-est { background: linear-gradient(90deg, #4DA89B, #3B8B80); height: 100%; }
+  .source-legend {
+    display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; color: var(--muted); align-items: center;
+  }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+
+  /* === SLIDE 3 HISTOGRAMS === */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .compare-strip {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  }
+  .stat-mini-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 8px;
+  }
+  .stat-mini {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-mini .mval { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--gold); }
+  .stat-mini.teal .mval { color: #6EC9BB; }
+  .stat-mini .mlbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .svg-chart { width: 100%; height: auto; display: block; overflow: visible; }
+
+  /* === SLIDE 4 GIANTS & SHORT === */
+  .giants-layout { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 18px; align-items: stretch; }
+  .giants-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .giant-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex; gap: 12px; align-items: center;
+  }
+  .giant-card.champion {
+    border-color: var(--gold);
+    background: linear-gradient(155deg, rgba(226,179,90,0.14), rgba(28,25,21,0.98));
+  }
+  .giant-rank {
+    position: absolute; top: 8px; right: 10px;
+    font-family: var(--serif); font-size: 13px; font-weight: 700; color: var(--gold); opacity: 0.9;
+  }
+  .giant-cover-wrap {
+    width: 62px; height: 94px; flex-shrink: 0; border-radius: 6px; overflow: hidden;
+    background: var(--card-2); box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+  }
+  .giant-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .giant-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .giant-title { font-size: 13px; font-weight: 600; line-height: 1.28; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .giant-author { font-size: 11px; color: var(--muted); }
+  .giant-stats { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+
+  .short-list { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+  .short-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 11px; border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-soft);
+  }
+  .short-idx {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(77,168,155,0.18); color: #7AD1C4;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .short-info { flex: 1; min-width: 0; }
+  .short-title { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .short-author { font-size: 11px; color: var(--muted); }
+  .short-nums { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+  .short-pg { font-size: 11px; color: var(--muted); }
+
+  .callout-note {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(226,179,90,0.09);
+    border-left: 3px solid var(--gold);
+    font-size: 12.5px; color: var(--muted); line-height: 1.5;
+  }
+  .callout-note strong { color: var(--gold); }
+
+  /* === SLIDE 5 MONTHLY === */
+  .three-strip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  .hl-card {
+    background: var(--card); border: 1px solid var(--border-soft); border-radius: 14px;
+    padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .hl-card .hlabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
+  .hl-card .hval { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--gold); margin-top: 2px; }
+  .hl-card .hsub { font-size: 12px; color: var(--muted); }
+
+  /* === SLIDE 6 HABITS === */
+  .habits-grid { display: grid; grid-template-columns: 1.15fr 1fr 0.85fr; gap: 16px; align-items: stretch; }
+  .trophy-stack { display: flex; flex-direction: column; gap: 12px; height: 100%; justify-content: space-between; }
+  .trophy-card {
+    flex: 1;
+    background: linear-gradient(155deg, rgba(28,25,21,0.96), rgba(20,18,15,0.96));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .trophy-num { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1.1; }
+  .trophy-lbl { font-size: 12px; font-weight: 600; color: var(--text); margin-top: 4px; }
+  .trophy-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  /* === SLIDE 7 AUTHORS === */
+  .authors-layout { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 18px; align-items: stretch; }
+  .metric-tabs { display: flex; gap: 6px; }
+  .metric-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-soft);
+    color: var(--muted);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .metric-btn:hover { color: var(--text); border-color: var(--border); }
+  .metric-btn.active { background: var(--gold); color: #0E0D0B; border-color: var(--gold); }
+
+  .podium-wrap {
+    display: flex; align-items: flex-end; justify-content: center; gap: 12px; padding-top: 12px;
+  }
+  .podium-card {
+    flex: 1; background: var(--card); border: 1px solid var(--border-soft); border-radius: 14px;
+    padding: 12px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .podium-card.rank-1 {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(226,179,90,0.18), rgba(28,25,21,0.96));
+    transform: translateY(-10px);
+    padding: 16px 12px;
+  }
+  .podium-medal { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--gold); }
+  .podium-cover { width: 66px; height: 98px; object-fit: cover; border-radius: 6px; box-shadow: 0 8px 18px rgba(0,0,0,0.45); }
+  .podium-card.rank-1 .podium-cover { width: 78px; height: 116px; }
+  .podium-name { font-size: 12.5px; font-weight: 600; line-height: 1.25; }
+  .podium-big { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--gold); }
+  .podium-big span { font-family: var(--sans); font-size: 11px; color: var(--muted); font-weight: 500; }
+  .podium-sub { font-size: 11px; color: var(--muted); }
+
+  /* === SLIDE 8 CATEGORIES === */
+  .donut-wrap {
+    display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;
+  }
+  .donut-legend {
+    display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 190px;
+  }
+  .d-leg-item {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; padding: 5px 8px; border-radius: 8px; cursor: pointer;
+    transition: background 0.18s;
+  }
+  .d-leg-item:hover, .d-leg-item.active { background: rgba(255,255,255,0.07); }
+  .d-leg-left { display: flex; align-items: center; gap: 8px; }
+  .d-leg-val { font-weight: 600; color: var(--text); }
+
+  /* === SLIDE 9 PUBLISHERS, NARRATORS, RATED === */
+  .three-col { display: grid; grid-template-columns: 1.05fr 0.95fr 1fr; gap: 16px; align-items: stretch; }
+  .mini-bar-list { display: flex; flex-direction: column; gap: 9px; }
+  .mini-bar-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: var(--text); }
+  .mini-bar-top strong { color: var(--gold); font-weight: 600; }
+  .mini-bar-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
+  .mini-bar-fill { height: 100%; border-radius: 999px; background: var(--gold); }
+  .mini-bar-fill.teal { background: var(--teal); }
+
+  .rated-list { display: flex; flex-direction: column; gap: 9px; }
+  .rated-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 9px; border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-soft);
+  }
+  .rated-cover-wrap { width: 38px; height: 56px; border-radius: 5px; overflow: hidden; flex-shrink: 0; background: var(--card-2); }
+  .rated-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rated-info { flex: 1; min-width: 0; }
+  .rated-title { font-size: 12px; font-weight: 600; line-height: 1.25; }
+  .rated-author { font-size: 11px; color: var(--muted); }
+  .rated-score { text-align: right; flex-shrink: 0; }
+  .score-num { font-size: 13px; font-weight: 700; color: var(--gold); }
+  .score-votes { font-size: 10.5px; color: var(--muted); }
+
+  /* === SLIDE 10 TRIVIA === */
+  .trivia-layout { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 22px; align-items: stretch; }
+  .trivia-art {
+    border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+    box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+    background: var(--card); display: flex; max-height: 520px;
+  }
+  .trivia-art svg { width: 100%; height: 100%; display: block; }
+  .trivia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .trivia-card {
+    background: var(--card); border: 1px solid var(--border-soft); border-radius: 15px;
+    padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    border-left: 3px solid var(--gold);
+  }
+  .trivia-card.terra { border-left-color: var(--terra); }
+  .trivia-card.teal { border-left-color: var(--teal); }
+  .trivia-card.violet { border-left-color: var(--violet); }
+  .trivia-card.burg { border-left-color: var(--burg); }
+  .trivia-big { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; color: var(--gold); line-height: 1.1; }
+  .trivia-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .trivia-desc { font-size: 12px; color: var(--muted); line-height: 1.48; }
+
+  /* === SLIDE 11 GALLERY === */
+  .gallery-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  .g-input, .g-select {
+    background: var(--card); border: 1px solid var(--border-soft); color: var(--text);
+    border-radius: 10px; padding: 8px 12px; font-size: 13px; font-family: var(--sans);
+    outline: none;
+  }
+  .g-input { flex: 1; min-width: 220px; }
+  .g-input:focus, .g-select:focus { border-color: var(--gold); }
+  .g-count { font-size: 12.5px; color: var(--gold); font-weight: 600; margin-left: auto; }
+  .gallery-scroll {
+    max-height: calc(100vh - 245px);
+    min-height: 320px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 12px;
+  }
+  .gal-card {
+    background: var(--card); border: 1px solid var(--border-soft); border-radius: 10px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .gal-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .gal-cover-box {
+    width: 100%; aspect-ratio: 2/3; background: linear-gradient(155deg, #24201B, #161411);
+    overflow: hidden; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gal-cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gal-typo-cover {
+    padding: 10px; text-align: center;
+    font-family: var(--serif); font-size: 12px; line-height: 1.3;
+    color: var(--gold);
+    border: 1px solid rgba(226,179,90,0.3);
+    margin: 8px; border-radius: 6px;
+    height: calc(100% - 16px); width: calc(100% - 16px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .gal-typo-cover span { font-family: var(--sans); font-size: 10px; color: var(--muted); }
+  .gal-meta { padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; }
+  .gal-title { font-size: 11px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gal-author { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gal-sub { font-size: 9.5px; color: var(--gold); opacity: 0.9; margin-top: 2px; }
+
+  /* === SLIDE 12 FINALE === */
+  .slide-finale { padding: 0; }
+  .finale-bg {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    background: #0E0D0B;
+    z-index: 0;
+  }
+  .finale-svg { width: 100%; height: 100%; display: block; }
+  .finale-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(14,13,11,0.35), rgba(14,13,11,0.86));
+    z-index: 1;
+  }
+  .finale-content {
+    position: relative; z-index: 2;
+    max-width: 820px; margin: 0 auto; text-align: center;
+    padding: 40px 28px;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+  }
+  .finale-stats {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+    font-size: 14px; color: var(--gold); font-weight: 600; letter-spacing: 0.04em;
+    padding: 12px 22px; border-radius: 999px;
+    background: rgba(22,20,17,0.72); border: 1px solid rgba(226,179,90,0.35);
+    backdrop-filter: blur(8px);
+  }
+  .finale-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+  .btn-primary, .btn-ghost {
+    padding: 11px 22px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.18s ease, background 0.18s ease;
+    border: none; font-family: var(--sans);
+  }
+  .btn-primary { background: var(--gold); color: #0E0D0B; }
+  .btn-primary:hover { background: #ECC472; transform: translateY(-1px); }
+  .btn-ghost { background: rgba(246,241,231,0.09); color: var(--text); border: 1px solid rgba(246,241,231,0.25); }
+  .btn-ghost:hover { background: rgba(246,241,231,0.16); transform: translateY(-1px); }
+
+  /* === BOTTOM CONTROL BAR === */
+  #controls {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    height: var(--bar-h);
+    background: rgba(14,13,11,0.92);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-soft);
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 24px;
+    z-index: 50;
+  }
+  .ctrl-btn {
+    background: rgba(246,241,231,0.07);
+    border: 1px solid var(--border-soft);
+    color: var(--text);
+    height: 34px; min-width: 34px; padding: 0 12px;
+    border-radius: 8px;
+    font-size: 12.5px; font-weight: 600;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.18s ease;
+    font-family: var(--sans);
+  }
+  .ctrl-btn:hover { background: rgba(226,179,90,0.18); border-color: var(--border); color: var(--gold); }
+  .ctrl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  #progress-track {
+    flex: 1; height: 6px; border-radius: 999px;
+    background: rgba(255,255,255,0.10);
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  #progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--gold), var(--terra));
+    border-radius: 999px; transition: width 0.32s ease;
+  }
+  #slide-counter { font-size: 12.5px; font-weight: 600; color: var(--muted); min-width: 56px; text-align: center; }
+
+  /* === OVERVIEW DRAWER === */
+  #overview {
+    position: fixed; inset: 0;
+    background: rgba(10,9,8,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    padding: 36px 48px;
+    overflow-y: auto;
+  }
+  #overview.open { display: flex; }
+  .ov-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .ov-title { font-family: var(--serif); font-size: 26px; color: var(--gold); }
+  .ov-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+  }
+  .ov-item {
+    background: var(--card); border: 1px solid var(--border-soft); border-radius: 14px;
+    padding: 18px; cursor: pointer; text-align: left;
+    transition: all 0.2s ease;
+    color: var(--text); font-family: var(--sans);
+  }
+  .ov-item:hover, .ov-item.current { border-color: var(--gold); background: rgba(226,179,90,0.10); transform: translateY(-2px); }
+  .ov-num { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.14em; }
+  .ov-name { font-family: var(--serif); font-size: 17px; margin-top: 6px; }
+
+  /* === TOOLTIP === */
+  #tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(18,16,13,0.96);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--text);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+    z-index: 200;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    max-width: 260px;
+    line-height: 1.45;
+  }
+  #tooltip strong { color: var(--gold); }
+
+  /* custom scrollbars */
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(226,179,90,0.3); border-radius: 999px; }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 1080px) {
+    .hero-layout, .giants-layout, .habits-grid, .authors-layout, .trivia-layout, .three-col, .two-col, .compare-strip {
+      grid-template-columns: 1fr;
+    }
+    .kpi-grid-6 { grid-template-columns: repeat(2, 1fr); }
+    .giants-grid { grid-template-columns: repeat(2, 1fr); }
+    .cover-fan { display: none; }
+    .slide { justify-content: flex-start; padding: 24px 22px 28px; }
+    .hero-kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* === PRINT / PDF === */
+  @page { size: A4 landscape; margin: 0; }
+  @media print {
+    html, body { overflow: visible; height: auto; background: #0E0D0B; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #deck { height: auto; overflow: visible; }
+    #controls, #overview, #tooltip { display: none !important; }
+    .slide {
+      position: relative !important;
+      opacity: 1 !important;
+      transform: none !important;
+      pointer-events: auto !important;
+      width: 100vw; height: 100vh;
+      page-break-after: always;
+      overflow: hidden !important;
+    }
+    .gallery-scroll { max-height: 440px; overflow: hidden; }
+  }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- SLAYT 1: KAPAK -->
+  <section class="slide slide-hero active" data-slide="1" data-title="Kapak — 2026 Özeti">
+    <div class="hero-bg">
+      <div class="hero-mosaic"><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9786259524566_s.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9786259524566_s.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789179097363_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789179097363_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180845281_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180845281_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789751051233_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789751051233_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789152143476_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789152143476_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789179097479_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789179097479_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180845335_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180845335_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180619752_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180619752_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789152155905_s.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789152155905_s.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789179099220_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789179099220_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789181280128_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789181280128_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789152137901_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789152137901_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789152147382_s.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789152147382_s.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180852364_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180852364_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9786258477467_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9786258477467_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180556309_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180556309_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789178591879_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789178591879_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180858847_s.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180858847_s.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180618199_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180618199_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180624244_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180624244_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180127721_s.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180127721_s.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9786259484693_s.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9786259484693_s.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9789180554404_b.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180554404_b.jpg'"></div><div class="mosaic-tile"><img class="mosaic-img" src="kapaklar/9786057914323_s.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9786057914323_s.jpg'"></div></div>
+      <svg class="hero-stars" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="rgba(226,179,90,0.28)" stroke-width="1">
+          <line x1="940" y1="120" x2="1080" y2="80"/><line x1="1080" y1="80" x2="1220" y2="165"/>
+          <line x1="1220" y1="165" x2="1320" y2="95"/><line x1="120" y1="105" x2="240" y2="68"/>
+        </g>
+        <g fill="#E2B35A">
+          <circle cx="940" cy="120" r="2.5"/><circle cx="1080" cy="80" r="3"/><circle cx="1220" cy="165" r="2.2"/>
+          <circle cx="1320" cy="95" r="2.6"/><circle cx="120" cy="105" r="2"/><circle cx="240" cy="68" r="2.4"/>
+          <circle cx="620" cy="90" r="1.6" fill="#F6F1E7"/><circle cx="760" cy="140" r="1.4" fill="#F6F1E7"/>
+          <circle cx="1140" cy="240" r="1.5" fill="#F6F1E7"/><circle cx="480" cy="660" r="1.6" fill="#F6F1E7"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-vignette"></div>
+    <div class="hero-layout">
+      <div>
+        <div class="eyebrow">Yıl Sonu Raporu · 1 Ocak – 28 Aralık 2026</div>
+        <h1 class="hero-title" style="margin-top:14px;">2026 Okuma ve<br><span>Dinleme Yolculuğu</span></h1>
+        <p class="hero-desc">
+          Storytel, ElevenReader ve PocketBook Cloud kayıtlarının birleştirilip temizlenmesiyle ortaya çıkan
+          eksiksiz 2026 okuma panoraması: rakamlar, rekorlar, şampiyon yazarlar ve keşifler.
+        </p>
+        <div class="hero-kpis">
+          <div class="hero-kpi"><div class="val">368</div><div class="lbl">Tamamlanan Kitap</div></div>
+          <div class="hero-kpi"><div class="val">80.397</div><div class="lbl">Toplam Sayfa</div></div>
+          <div class="hero-kpi"><div class="val">2.364,3</div><div class="lbl">Toplam Saat</div></div>
+          <div class="hero-kpi"><div class="val">362</div><div class="lbl">Gün (2026)</div></div>
+        </div>
+      </div>
+      <div class="cover-fan">
+        <div class="fan-card fan-0"><img class="fan-img" src="kapaklar/9789750525728_b.jpg" alt="Tutunamayanlar" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789750525728_b.jpg'"></div><div class="fan-card fan-1"><img class="fan-img" src="kapaklar/9789180431347_b.jpg" alt="Huzursuzluğun Kitabı" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180431347_b.jpg'"></div><div class="fan-card fan-2"><img class="fan-img" src="kapaklar/9789152114605_b.jpg" alt="İstanbullular" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789152114605_b.jpg'"></div><div class="fan-card fan-3"><img class="fan-img" src="kapaklar/9789751049438_b.jpg" alt="Emanet" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789751049438_b.jpg'"></div><div class="fan-card fan-4"><img class="fan-img" src="kapaklar/9786052231401_b.jpg" alt="Saatleri Ayarlama Enstitüsü" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9786052231401_b.jpg'"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 2: BÜYÜK RESİM & GÜNLÜK TEMPO -->
+  <section class="slide" data-slide="2" data-title="Büyük Resim & Günlük Tempo">
+    <div class="slide-inner">
+      <div>
+        <div class="eyebrow">Genel Bakış</div>
+        <h2 class="slide-title">Büyük Resim ve Günlük Tempo</h2>
+        <p class="slide-subtitle">2026'nın 362 gününde günde birden fazla kitap temposuyla olağanüstü bir okuma yılı geride kaldı.</p>
+      </div>
+      <div class="kpi-grid-6">
+        <div class="kpi-card">
+          <div class="kpi-label">Toplam Kitap</div>
+          <div class="kpi-num">368 <span>kitap</span></div>
+          <div class="kpi-sub">Günde <strong>1,02</strong> · Haftada <strong>7,12</strong> · Ayda <strong>30,7</strong></div>
+        </div>
+        <div class="kpi-card terra">
+          <div class="kpi-label">Toplam Sayfa</div>
+          <div class="kpi-num">80.397 <span>sayfa</span></div>
+          <div class="kpi-sub">Günlük ortalama <strong>222,1 sayfa</strong> (365 günde 220,3)</div>
+        </div>
+        <div class="kpi-card teal">
+          <div class="kpi-label">Toplam Süre</div>
+          <div class="kpi-num">2.364,3 <span>saat</span></div>
+          <div class="kpi-sub"><strong>98,5 tam gün</strong> · Günde <strong>6,53 saat</strong> (392 dk)</div>
+        </div>
+        <div class="kpi-card violet">
+          <div class="kpi-label">Yazar Çeşitliliği</div>
+          <div class="kpi-num">233 <span>yazar</span></div>
+          <div class="kpi-sub"><strong>58 yazardan</strong> 2 ve daha fazla kitap okundu/dinlendi</div>
+        </div>
+        <div class="kpi-card burg">
+          <div class="kpi-label">Yayınevi Çeşitliliği</div>
+          <div class="kpi-num">98 <span>yayınevi</span></div>
+          <div class="kpi-sub">En çok <strong>İletişim Yayınları</strong> (35 kitap)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ortalama Kitap Hızı</div>
+          <div class="kpi-num">1,79 <span>dk/sayfa</span></div>
+          <div class="kpi-sub">Storytel'deki 306 gerçek süreli kitabın medyan seslendirme temposu</div>
+        </div>
+      </div>
+
+      <div class="card gold-border">
+        <div class="card-title"><span>Süre Kaynağı Dağılımı</span><span class="pill gold">368 Kitap · 2.364,3 Saat</span></div>
+        <div class="source-bar-wrap">
+          <div class="source-bar">
+            <div class="source-seg-st" style="width:78.5%"></div>
+            <div class="source-seg-est" style="width:21.5%"></div>
+          </div>
+          <div class="source-legend">
+            <div><span class="dot" style="background:#E2B35A"></span><strong>Storytel (Gerçek Süre):</strong> 306 kitap · 1.855,4 sa (%78,5)</div>
+            <div><span class="dot" style="background:#4DA89B"></span><strong>ElevenReader & PocketBook (Tahmini / Sayfa):</strong> 62 kitap · 509,0 sa (%21,5)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 3: KİTAP UZUNLUKLARI -->
+  <section class="slide" data-slide="3" data-title="Kitap Uzunlukları & Ortalama">
+    <div class="slide-inner">
+      <div>
+        <div class="eyebrow">Dağılım Analizi</div>
+        <h2 class="slide-title">Kitap Uzunlukları: Ortalama, Medyan ve Altı / Üstü</h2>
+        <p class="slide-subtitle">Eserlerin büyük çoğunluğu 100–300 sayfa ve 2–6 saat bandında toplanıyor; uzun klasikler ortalamayı yukarı çekiyor.</p>
+      </div>
+
+      <div class="compare-strip">
+        <div class="card">
+          <div class="card-title"><span>Sayfa Uzunluğu Özeti</span><span class="pill gold">Min 10 · Maks 724 s.</span></div>
+          <div class="stat-mini-grid">
+            <div class="stat-mini"><div class="mval">218,5</div><div class="mlbl">Ortalama</div></div>
+            <div class="stat-mini"><div class="mval">200</div><div class="mlbl">Medyan</div></div>
+            <div class="stat-mini"><div class="mval">164</div><div class="mlbl">Ort. Üstü (%44,6)</div></div>
+            <div class="stat-mini"><div class="mval">204</div><div class="mlbl">Ort. Altı (%55,4)</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Süre Uzunluğu Özeti</span><span class="pill teal">Min 7 dk · Maks 24 sa 08 dk</span></div>
+          <div class="stat-mini-grid">
+            <div class="stat-mini teal"><div class="mval">6,42</div><div class="mlbl">Ort. Saat (6 sa 25 dk)</div></div>
+            <div class="stat-mini teal"><div class="mval">5,77</div><div class="mlbl">Medyan (5 sa 46 dk)</div></div>
+            <div class="stat-mini teal"><div class="mval">159</div><div class="mlbl">Ort. Üstü (%43,2)</div></div>
+            <div class="stat-mini teal"><div class="mval">209</div><div class="mlbl">Ort. Altı (%56,8)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title"><span>Sayfa Sayısı Dağılımı</span><span class="pill">Kitap Sayısı</span></div>
+          <div id="chart-page-hist"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Süre Dağılımı (Saat)</span><span class="pill">Kitap Sayısı</span></div>
+          <div id="chart-dur-hist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 4: EN UZUN & EN KISA KİTAPLAR -->
+  <section class="slide" data-slide="4" data-title="Yılın Devleri & En Kısalar">
+    <div class="slide-inner">
+      <div>
+        <div class="eyebrow">Uç Noktalar</div>
+        <h2 class="slide-title">Yılın Devleri ve En Kısa Eserler</h2>
+        <p class="slide-subtitle">Hem sayfa hem süre rekoru <strong>Tutunamayanlar</strong>'da: 724 sayfa ve tam 24 saat 08 dakika!</p>
+      </div>
+      <div class="giants-layout">
+        <div class="card gold-border">
+          <div class="card-title"><span>En Uzun 6 Kitap (Sayfa)</span><span class="pill gold">500+ Sayfa Kulübü: 8 Kitap</span></div>
+          <div class="giants-grid">
+            
+    <div class="giant-card champion">
+      <div class="giant-rank">#1</div>
+      <div class="giant-cover-wrap"><img class="giant-cover" src="kapaklar/9789750525728_b.jpg" alt="Tutunamayanlar" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789750525728_b.jpg'"></div>
+      <div class="giant-meta">
+        <div class="giant-title">Tutunamayanlar</div>
+        <div class="giant-author">Oğuz Atay</div>
+        <div class="giant-stats">
+          <span class="pill gold">724 s.</span>
+          <span class="pill">24 sa 08 dk</span>
+        </div>
+      </div>
+    </div>
+    <div class="giant-card ">
+      <div class="giant-rank">#2</div>
+      <div class="giant-cover-wrap"><img class="giant-cover" src="kapaklar/9789178591930_b.jpg" alt="Uyumsuz Defne Kaman&#x27;ın Maceraları: Toprak" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789178591930_b.jpg'"></div>
+      <div class="giant-meta">
+        <div class="giant-title">Uyumsuz Defne Kaman&#x27;ın Maceraları: Toprak</div>
+        <div class="giant-author">Buket Uzuner</div>
+        <div class="giant-stats">
+          <span class="pill gold">560 s.</span>
+          <span class="pill">15 sa 38 dk</span>
+        </div>
+      </div>
+    </div>
+    <div class="giant-card ">
+      <div class="giant-rank">#3</div>
+      <div class="giant-cover-wrap"><img class="giant-cover" src="kapaklar/9789180431347_b.jpg" alt="Huzursuzluğun Kitabı" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180431347_b.jpg'"></div>
+      <div class="giant-meta">
+        <div class="giant-title">Huzursuzluğun Kitabı</div>
+        <div class="giant-author">Fernando Pessoa</div>
+        <div class="giant-stats">
+          <span class="pill gold">544 s.</span>
+          <span class="pill">18 sa 00 dk</span>
+        </div>
+      </div>
+    </div>
+    <div class="giant-card ">
+      <div class="giant-rank">#4</div>
+      <div class="giant-cover-wrap"><img class="giant-cover" src="kapaklar/9789152147238_s.jpg" alt="Bir Yazarın Güncesi" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789152147238_s.jpg'"></div>
+      <div class="giant-meta">
+        <div class="giant-title">Bir Yazarın Güncesi</div>
+        <div class="giant-author">Virginia Woolf</div>
+        <div class="giant-stats">
+          <span class="pill gold">542 s.</span>
+          <span class="pill">16 sa 57 dk</span>
+        </div>
+      </div>
+    </div>
+    <div class="giant-card ">
+      <div class="giant-rank">#5</div>
+      <div class="giant-cover-wrap"><img class="giant-cover" src="kapaklar/9789152114605_b.jpg" alt="İstanbullular" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789152114605_b.jpg'"></div>
+      <div class="giant-meta">
+        <div class="giant-title">İstanbullular</div>
+        <div class="giant-author">Buket Uzuner</div>
+        <div class="giant-stats">
+          <span class="pill gold">536 s.</span>
+          <span class="pill">16 sa 06 dk</span>
+        </div>
+      </div>
+    </div>
+    <div class="giant-card ">
+      <div class="giant-rank">#6</div>
+      <div class="giant-cover-wrap"><img class="giant-cover" src="kapaklar/9789181280869_b.jpg" alt="Yeni Soyadının Hikayesi" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789181280869_b.jpg'"></div>
+      <div class="giant-meta">
+        <div class="giant-title">Yeni Soyadının Hikayesi</div>
+        <div class="giant-author">Elena Ferrante</div>
+        <div class="giant-stats">
+          <span class="pill gold">519 s.</span>
+          <span class="pill">14 sa 54 dk</span>
+        </div>
+      </div>
+    </div>
+          </div>
+          <div class="callout-note">Süre listesinde #4: <strong>Çevengur</strong> (Andrei Platonov) — 416 s. ama <strong>16 sa 41 dk</strong>!</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>En Kısa 5 Eser (Süre)</span><span class="pill teal">Tek Oturuşta</span></div>
+          <div class="short-list">
+            
+    <div class="short-row">
+      <div class="short-idx">1</div>
+      <div class="short-info">
+        <div class="short-title">Çamaşır İpleri Ve Don Gömlek Hayaletleri</div>
+        <div class="short-author">Sait Faik Abasıyanık</div>
+      </div>
+      <div class="short-nums">
+        <span class="pill teal">7 dk</span>
+        <span class="short-pg">10 s.</span>
+      </div>
+    </div>
+    <div class="short-row">
+      <div class="short-idx">2</div>
+      <div class="short-info">
+        <div class="short-title">Gonca</div>
+        <div class="short-author">Altun Bilgin Çeliktürk</div>
+      </div>
+      <div class="short-nums">
+        <span class="pill teal">13 dk</span>
+        <span class="short-pg">10 s.</span>
+      </div>
+    </div>
+    <div class="short-row">
+      <div class="short-idx">3</div>
+      <div class="short-info">
+        <div class="short-title">Notos Dosyaları 03 - Ölmeden Önce Okunması Zorunlu 40 Kitap</div>
+        <div class="short-author">Notos</div>
+      </div>
+      <div class="short-nums">
+        <span class="pill teal">20 dk</span>
+        <span class="short-pg">11 s.</span>
+      </div>
+    </div>
+    <div class="short-row">
+      <div class="short-idx">4</div>
+      <div class="short-info">
+        <div class="short-title">Geçmişle Bugünü Buluşturan Kadın - Halet Çambel</div>
+        <div class="short-author">Nacide Berber</div>
+      </div>
+      <div class="short-nums">
+        <span class="pill teal">47 dk</span>
+        <span class="short-pg">25 s.</span>
+      </div>
+    </div>
+    <div class="short-row">
+      <div class="short-idx">5</div>
+      <div class="short-info">
+        <div class="short-title">Milarepa</div>
+        <div class="short-author">Eric Emmanuel Schmitt</div>
+      </div>
+      <div class="short-nums">
+        <span class="pill teal">56 dk</span>
+        <span class="short-pg">48 s.</span>
+      </div>
+    </div>
+          </div>
+          <div class="callout-note" style="border-left-color:var(--teal); background:rgba(77,168,155,0.09);">
+            En uzun kitap (<strong>Tutunamayanlar</strong>, 24 sa 08 dk), en kısa eserden (<strong>7 dk</strong>) yaklaşık <strong>221 kat</strong> daha uzun!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 5: AYLIK İVME -->
+  <section class="slide" data-slide="5" data-title="Aylık Okuma İvmesi">
+    <div class="slide-inner">
+      <div>
+        <div class="eyebrow">Zaman Serisi · Storytel Tarihli 271 Kitap</div>
+        <h2 class="slide-title">Aylık Okuma ve Dinleme İvmesi</h2>
+        <p class="slide-subtitle">Yılın son çeyreğinde büyük bir hızlanma yaşandı: yalnızca Ekim–Aralık döneminde 124 kitap (749,9 saat) tamamlandı.</p>
+      </div>
+      <div class="three-strip">
+        <div class="hl-card" style="border-color:var(--border);">
+          <div>
+            <div class="hlabel">Zirve Ay</div>
+            <div class="hval">Kasım</div>
+            <div class="hsub">45 kitap · 310,7 saat</div>
+          </div>
+          <span class="pill gold">Rekor</span>
+        </div>
+        <div class="hl-card">
+          <div>
+            <div class="hlabel">Son Çeyrek (Eki–Ara)</div>
+            <div class="hval">124 Kitap</div>
+            <div class="hsub">Storytel toplamının %45,8'i (749,9 sa)</div>
+          </div>
+          <span class="pill terra">Q4 Patlaması</span>
+        </div>
+        <div class="hl-card">
+          <div>
+            <div class="hlabel">En Sakin Ay</div>
+            <div class="hval">Mart</div>
+            <div class="hsub">10 kitap · 50,2 saat</div>
+          </div>
+          <span class="pill teal">Dinlenme</span>
+        </div>
+      </div>
+      <div class="card gold-border">
+        <div class="card-title">
+          <span>Aylık Tamamlanan Kitap (Sütun) ve Toplam Saat (Çizgi)</span>
+          <span style="font-size:11px; color:var(--muted); text-transform:none; letter-spacing:0;">
+            <span class="dot" style="background:#E2B35A"></span>Kitap &nbsp;&nbsp;
+            <span class="dot" style="background:#D96B43"></span>Saat
+          </span>
+        </div>
+        <div id="chart-monthly"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 6: ALIŞKANLIKLAR & REKORLAR -->
+  <section class="slide" data-slide="6" data-title="Günler, Saatler & Rekorlar">
+    <div class="slide-inner">
+      <div>
+        <div class="eyebrow">Okuma Ritmi · Türkiye Saati (UTC+3)</div>
+        <h2 class="slide-title">Haftanın Günleri, Günün Saatleri ve Rekorlar</h2>
+        <p class="slide-subtitle">Hafta sonları zirvede, gün içinde ise öğle ve gece saatleri öne çıkıyor — tam bir okur ve gece kuşu profili.</p>
+      </div>
+      <div class="habits-grid">
+        <div class="card">
+          <div class="card-title"><span>Haftanın Günlerine Göre Bitişler</span><span class="pill gold">Hafta Sonu Zirvede</span></div>
+          <div id="chart-weekday"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Günün Saat Dilimleri</span><span class="pill">%28,8 Gece</span></div>
+          <div id="chart-tod"></div>
+        </div>
+        <div class="trophy-stack">
+          <div class="trophy-card">
+            <div class="trophy-num">18 Gün</div>
+            <div class="trophy-lbl">Kesintisiz Bitirme Serisi</div>
+            <div class="trophy-sub">27 Ekim – 13 Kasım arasında her gün en az 1 kitap bitti!</div>
+          </div>
+          <div class="trophy-card">
+            <div class="trophy-num">4 Kitap</div>
+            <div class="trophy-lbl">Tek Günde Rekor</div>
+            <div class="trophy-sub">Tam 4 farklı günde yakalandı: 28 Eki, 29 Eki, 3 Kas, 7 Kas</div>
+          </div>
+          <div class="trophy-card">
+            <div class="trophy-num">186 Gün</div>
+            <div class="trophy-lbl">Aktif Tamamlama Günü</div>
+            <div class="trophy-sub">Yılın yarısından fazlasında en az 1 Storytel kitabı bitirildi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 7: EN ÇOK OKUNAN YAZARLAR -->
+  <section class="slide" data-slide="7" data-title="En Çok Okunan Yazarlar">
+    <div class="slide-inner">
+      <div>
+        <div class="eyebrow">Yazarlar Liderliği · 233 Farklı Yazar</div>
+        <h2 class="slide-title">2026'nın En Çok Okunan Yazarları</h2>
+        <p class="slide-subtitle">Sekmeleri değiştirerek sıralamayı kitap sayısına, toplam sayfa sayısına veya toplam dinleme süresine göre karşılaştırın.</p>
+      </div>
+      <div class="authors-layout">
+        <div class="card gold-border">
+          <div class="card-title">
+            <span id="author-chart-label">İlk 12 Yazar — Kitap Sayısı</span>
+            <div class="metric-tabs">
+              <button class="metric-btn active" data-metric="books">Kitap</button>
+              <button class="metric-btn" data-metric="pages">Sayfa</button>
+              <button class="metric-btn" data-metric="hours">Saat</button>
+            </div>
+          </div>
+          <div id="chart-authors"></div>
+        </div>
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="card-title"><span>Yazarlar Kürsüsü</span><span class="pill gold">Top 3</span></div>
+          <div class="podium-wrap">
+            
+    <div class="podium-card rank-2">
+      <div class="podium-medal">#2</div>
+      <img class="podium-cover" src="kapaklar/ELV113d450275_b.jpg" alt="Hasan Ali Toptaş" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/ELV113d450275_b.jpg'">
+      <div class="podium-name">Hasan Ali Toptaş</div>
+      <div class="podium-big">10 <span>kitap</span></div>
+      <div class="podium-sub">2.496 sayfa · 74,5 sa</div>
+    </div>
+    <div class="podium-card rank-1">
+      <div class="podium-medal">#1</div>
+      <img class="podium-cover" src="kapaklar/ELV3cb762aea9_b.jpg" alt="Eduardo Galeano" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/ELV3cb762aea9_b.jpg'">
+      <div class="podium-name">Eduardo Galeano</div>
+      <div class="podium-big">12 <span>kitap</span></div>
+      <div class="podium-sub">3.672 sayfa · 109,6 sa</div>
+    </div>
+    <div class="podium-card rank-3">
+      <div class="podium-medal">#3</div>
+      <img class="podium-cover" src="kapaklar/9789751050816_s.jpg" alt="Reşat Nuri Güntekin" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789751050816_s.jpg'">
+      <div class="podium-name">Reşat Nuri Güntekin</div>
+      <div class="podium-big">8 <span>kitap</span></div>
+      <div class="podium-sub">1.420 sayfa · 51,8 sa</div>
+    </div>
+          </div>
+          <div class="callout-note">
+            <strong>İlginç Not:</strong> Oğuz Atay yalnızca <strong>2 kitapla</strong> (<em>Tutunamayanlar</em> + <em>Tehlikeli Oyunlar</em>) <strong>1.214 sayfa</strong> ve <strong>39,4 saat</strong> ile toplam sayfa sıralamasında ilk 10'da!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 8: TÜRLER & ALT KATEGORİLER -->
+  <section class="slide" data-slide="8" data-title="Türler & Alt Kategoriler">
+    <div class="slide-inner">
+      <div>
+        <div class="eyebrow">Kategori Haritası</div>
+        <h2 class="slide-title">Türler ve Alt Kategoriler Dağılımı</h2>
+        <p class="slide-subtitle">Roman ağırlıklı ana omurgayı klasikler, öyküler, kurgu dışı, biyografi ve psikoloji eserleri dengeliyor.</p>
+      </div>
+      <div class="two-col">
+        <div class="card gold-border">
+          <div class="card-title"><span>9 Ana Kategori Payı</span><span class="pill gold">Üzerine Gel</span></div>
+          <div class="donut-wrap">
+            <div id="chart-cat-donut"></div>
+            <div class="donut-legend" id="cat-legend"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>En Popüler 12 Alt Kategori</span><span class="pill">Kitap Sayısı</span></div>
+          <div id="chart-alt-cats"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 9: YAYINEVLERİ, SESLENDİRENLER & PUANLAR -->
+  <section class="slide" data-slide="9" data-title="Yayınevleri, Sesler & Puanlar">
+    <div class="slide-inner">
+      <div>
+        <div class="eyebrow">Ekosistem & Yıldızlar</div>
+        <h2 class="slide-title">Yayınevleri, Seslendirenler ve En Yüksek Puanlılar</h2>
+        <p class="slide-subtitle">Bu yolculuğa eşlik eden 98 yayınevi, sesleriyle kitapları canlandıran anlatıcılar ve okur favorileri.</p>
+      </div>
+      <div class="three-col">
+        <div class="card">
+          <div class="card-title"><span>Top 10 Yayınevi</span><span class="pill gold">98 Toplam</span></div>
+          <div id="chart-pubs"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Top 8 Seslendiren</span><span class="pill teal">Storytel</span></div>
+          <div class="mini-bar-list">
+            
+    <div class="mini-bar-row">
+      <div class="mini-bar-top"><span>1. Murat Eken</span><strong>20 kitap</strong></div>
+      <div class="mini-bar-track"><div class="mini-bar-fill teal" style="width:100%"></div></div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-top"><span>2. Deniz Yüce Başarır</span><strong>18 kitap</strong></div>
+      <div class="mini-bar-track"><div class="mini-bar-fill teal" style="width:90%"></div></div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-top"><span>3. Emre Melemez</span><strong>12 kitap</strong></div>
+      <div class="mini-bar-track"><div class="mini-bar-fill teal" style="width:60%"></div></div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-top"><span>4. Setenay Kunter</span><strong>10 kitap</strong></div>
+      <div class="mini-bar-track"><div class="mini-bar-fill teal" style="width:50%"></div></div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-top"><span>5. Başak Daşman</span><strong>9 kitap</strong></div>
+      <div class="mini-bar-track"><div class="mini-bar-fill teal" style="width:45%"></div></div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-top"><span>6. Kubilay QB Tunçer</span><strong>9 kitap</strong></div>
+      <div class="mini-bar-track"><div class="mini-bar-fill teal" style="width:45%"></div></div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-top"><span>7. Gürsu Gür</span><strong>9 kitap</strong></div>
+      <div class="mini-bar-track"><div class="mini-bar-fill teal" style="width:45%"></div></div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-top"><span>8. Şirin Deniz Kafalı</span><strong>9 kitap</strong></div>
+      <div class="mini-bar-track"><div class="mini-bar-fill teal" style="width:45%"></div></div>
+    </div>
+          </div>
+          <div class="callout-note" style="margin-top:14px; border-left-color:var(--teal); background:rgba(77,168,155,0.09);">
+            <strong>Çift Rol:</strong> <em>Murat Eken</em> ve <em>Deniz Yüce Başarır</em> listede hem seslendiren hem de kendi kitabıyla yazar olarak yer alıyor!
+          </div>
+        </div>
+        <div class="card gold-border">
+          <div class="card-title"><span>En Yüksek Puanlı 5 Kitap</span><span class="pill gold">20+ Oy</span></div>
+          <div class="rated-list">
+            
+    <div class="rated-row">
+      <div class="rated-cover-wrap"><img class="rated-cover" src="kapaklar/9789181332414_b.jpg" alt="Ölüler Kıraathanesi" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789181332414_b.jpg'"></div>
+      <div class="rated-info">
+        <div class="rated-title">Ölüler Kıraathanesi</div>
+        <div class="rated-author">Fatih Gezer</div>
+      </div>
+      <div class="rated-score">
+        <div class="score-num">★ 4,87</div>
+        <div class="score-votes">31 oy</div>
+      </div>
+    </div>
+    <div class="rated-row">
+      <div class="rated-cover-wrap"><img class="rated-cover" src="kapaklar/9786255578396_b.jpg" alt="Tarık Akan" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9786255578396_b.jpg'"></div>
+      <div class="rated-info">
+        <div class="rated-title">Tarık Akan</div>
+        <div class="rated-author">Mustafa Balbay</div>
+      </div>
+      <div class="rated-score">
+        <div class="score-num">★ 4,86</div>
+        <div class="score-votes">136 oy</div>
+      </div>
+    </div>
+    <div class="rated-row">
+      <div class="rated-cover-wrap"><img class="rated-cover" src="kapaklar/9789181280920_s.jpg" alt="Yandığın Ateş Yoluna Işık Olur" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789181280920_s.jpg'"></div>
+      <div class="rated-info">
+        <div class="rated-title">Yandığın Ateş Yoluna Işık Olur</div>
+        <div class="rated-author">Sedef Kabaş</div>
+      </div>
+      <div class="rated-score">
+        <div class="score-num">★ 4,86</div>
+        <div class="score-votes">69 oy</div>
+      </div>
+    </div>
+    <div class="rated-row">
+      <div class="rated-cover-wrap"><img class="rated-cover" src="kapaklar/9786258593877_b.jpg" alt="Oscar Ve Pembeli Meleği" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9786258593877_b.jpg'"></div>
+      <div class="rated-info">
+        <div class="rated-title">Oscar Ve Pembeli Meleği</div>
+        <div class="rated-author">Eric Emmanuel Schmitt</div>
+      </div>
+      <div class="rated-score">
+        <div class="score-num">★ 4,85</div>
+        <div class="score-votes">155 oy</div>
+      </div>
+    </div>
+    <div class="rated-row">
+      <div class="rated-cover-wrap"><img class="rated-cover" src="kapaklar/9789180558631_s.jpg" alt="Perde Kapanmasa Görecektiniz" loading="lazy" onerror="this.onerror=null;this.src='https://sonsuztravma.github.io/Okunanlar/kapaklar/9789180558631_s.jpg'"></div>
+      <div class="rated-info">
+        <div class="rated-title">Perde Kapanmasa Görecektiniz</div>
+        <div class="rated-author">Deniz Yüce Başarır</div>
+      </div>
+      <div class="rated-score">
+        <div class="score-num">★ 4,84</div>
+        <div class="score-votes">217 oy</div>
+      </div>
+    </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 10: İLGİNÇ BİLGİLER -->
+  <section class="slide" data-slide="10" data-title="İlginç Bilgiler & Karşılaştırmalar">
+    <div class="slide-inner">
+      <div>
+        <div class="eyebrow">Perspektif & Eğlenceli Veriler</div>
+        <h2 class="slide-title">Rakamların Gerçek Hayattaki Karşılığı</h2>
+        <p class="slide-subtitle">2026'da okuduğunuz ve dinlediğiniz 368 eseri günlük hayat ölçeğine vurunca ortaya çıkan şaşırtıcı tablo:</p>
+      </div>
+      <div class="trivia-layout">
+        <div class="trivia-art">
+          
+<svg viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4,82 metrelik kitap kulesi karşılaştırması">
+  <defs>
+    <linearGradient id="bt-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1220"/>
+      <stop offset="55%" stop-color="#1E1A22"/>
+      <stop offset="100%" stop-color="#3A2622"/>
+    </linearGradient>
+    <radialGradient id="bt-glow" cx="50%" cy="88%" r="48%">
+      <stop offset="0%" stop-color="rgba(226,179,90,0.28)"/>
+      <stop offset="100%" stop-color="rgba(226,179,90,0)"/>
+    </radialGradient>
+    <linearGradient id="bt-house" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D231E"/>
+      <stop offset="100%" stop-color="#1A1512"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="520" fill="url(#bt-sky)"/>
+  <ellipse cx="212" cy="462" rx="170" ry="60" fill="url(#bt-glow)"/>
+  <!-- Stars & crescent moon -->
+  <g fill="#F6F1E7" opacity="0.82">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="94" cy="34" r="1.1"/><circle cx="142" cy="68" r="1.5"/>
+    <circle cx="204" cy="40" r="1.2"/><circle cx="268" cy="58" r="1.6"/><circle cx="318" cy="32" r="1.1"/>
+    <circle cx="372" cy="76" r="1.4"/><circle cx="62" cy="112" r="1.0"/><circle cx="176" cy="108" r="1.3"/>
+    <circle cx="302" cy="118" r="1.1"/><circle cx="386" cy="134" r="1.2"/><circle cx="122" cy="142" r="0.9"/>
+    <circle cx="242" cy="96" r="1.0"/><circle cx="348" cy="98" r="0.9"/>
+  </g>
+  <path d="M84 62 a22 22 0 1 0 22 30 a17 17 0 1 1 -22 -30 z" fill="#E2B35A" opacity="0.9"/>
+  <!-- Ground / cobblestone base -->
+  <rect x="0" y="456" width="420" height="64" fill="#12100D"/>
+  <line x1="0" y1="456" x2="420" y2="456" stroke="rgba(226,179,90,0.45)" stroke-width="1.5"/>
+  <!-- 2-story Mediterranean house on left (~5m) -->
+  <g>
+    <polygon points="18,186 84,150 144,186" fill="#4A2B24" stroke="#6B3D32" stroke-width="1"/>
+    <rect x="26" y="186" width="110" height="270" fill="url(#bt-house)" stroke="rgba(246,241,231,0.12)"/>
+    <!-- Windows glowing warm amber -->
+    <g fill="#E2B35A" opacity="0.88">
+      <rect x="44" y="218" width="24" height="36" rx="12"/>
+      <rect x="92" y="218" width="24" height="36" rx="12"/>
+      <rect x="44" y="302" width="24" height="36" rx="4"/>
+      <rect x="92" y="302" width="24" height="36" rx="4"/>
+    </g>
+    <line x1="56" y1="218" x2="56" y2="254" stroke="#2D231E" stroke-width="1.6"/>
+    <line x1="104" y1="218" x2="104" y2="254" stroke="#2D231E" stroke-width="1.6"/>
+    <line x1="44" y1="320" x2="68" y2="320" stroke="#2D231E" stroke-width="1.4"/>
+    <line x1="92" y1="320" x2="116" y2="320" stroke="#2D231E" stroke-width="1.4"/>
+    <!-- Balcony line -->
+    <rect x="34" y="268" width="94" height="4" fill="#161210"/>
+    <!-- Door -->
+    <rect x="64" y="400" width="34" height="56" rx="16" fill="#3D221C" stroke="#E2B35A" stroke-opacity="0.45"/>
+    <text x="81" y="484" text-anchor="middle" fill="#B7AC9A" font-size="10.5" font-family="Inter, sans-serif">2 Katlı Ev (~5 m)</text>
+  </g>
+  <!-- Graceful giraffe silhouette on right (~4.8 m) -->
+  <g fill="#C98D57" opacity="0.92">
+    <!-- Legs -->
+    <path d="M308 358 L302 456 L310 456 L316 364 Z"/>
+    <path d="M322 362 L320 456 L327 456 L330 364 Z"/>
+    <path d="M348 362 L346 456 L353 456 L356 362 Z"/>
+    <path d="M360 356 L364 456 L372 456 L367 354 Z"/>
+    <!-- Body -->
+    <ellipse cx="338" cy="346" rx="34" ry="20" transform="rotate(-14 338 346)"/>
+    <!-- Tail -->
+    <path d="M370 342 Q382 362 378 386" fill="none" stroke="#C98D57" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Neck & head -->
+    <path d="M312 340 L294 206 L306 202 L332 330 Z"/>
+    <ellipse cx="292" cy="202" rx="14" ry="7.5" transform="rotate(-10 292 202)"/>
+    <!-- Ears & ossicones -->
+    <ellipse cx="305" cy="195" rx="5.5" ry="2.8" transform="rotate(-35 305 195)"/>
+    <line x1="299" y1="194" x2="297" y2="184" stroke="#C98D57" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="303" y1="194" x2="305" y2="184" stroke="#C98D57" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="297" cy="183" r="2.2"/><circle cx="305" cy="183" r="2.2"/>
+    <!-- Subtle spots -->
+    <g fill="#7A4C2A" opacity="0.55">
+      <circle cx="334" cy="344" r="4"/><circle cx="348" cy="340" r="3.5"/><circle cx="326" cy="352" r="3"/>
+      <circle cx="315" cy="312" r="3.2"/><circle cx="310" cy="284" r="3"/><circle cx="306" cy="256" r="2.6"/>
+      <circle cx="302" cy="228" r="2.4"/>
+    </g>
+    <text x="336" y="484" text-anchor="middle" fill="#B7AC9A" font-size="10.5" font-family="Inter, sans-serif">Zürafa (~4,8 m)</text>
+  </g>
+  <!-- Book Tower (stacked colorful hardcovers) -->
+  <g>
+    <rect x="167.0" y="445" width="86" height="10" rx="2.5" fill="#E2B35A" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="173.0" y="447" width="74" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="176.0" y="435" width="78" height="9" rx="2.5" fill="#B84A62" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="182.0" y="437" width="66" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="169.0" y="423" width="84" height="11" rx="2.5" fill="#4DA89B" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="175.0" y="425" width="72" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="177.0" y="412" width="74" height="10" rx="2.5" fill="#D96B43" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="183.0" y="414" width="62" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="169.0" y="402" width="82" height="9" rx="2.5" fill="#8E7CC3" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="175.0" y="404" width="70" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="175.0" y="391" width="76" height="10" rx="2.5" fill="#C98D57" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="181.0" y="393" width="64" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="169.0" y="381" width="80" height="9" rx="2.5" fill="#5E9ED6" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="175.0" y="383" width="68" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="178.0" y="369" width="72" height="11" rx="2.5" fill="#E2B35A" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="184.0" y="371" width="60" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="172.0" y="359" width="78" height="9" rx="2.5" fill="#4DA89B" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="178.0" y="361" width="66" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="179.0" y="348" width="70" height="10" rx="2.5" fill="#B84A62" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="185.0" y="350" width="58" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="172.0" y="338" width="76" height="9" rx="2.5" fill="#D96B43" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="178.0" y="340" width="64" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="179.0" y="327" width="68" height="10" rx="2.5" fill="#8E7CC3" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="185.0" y="329" width="56" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="174.0" y="317" width="74" height="9" rx="2.5" fill="#73B87E" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="180.0" y="319" width="62" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="181.0" y="306" width="66" height="10" rx="2.5" fill="#C98D57" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="187.0" y="308" width="54" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="174.0" y="296" width="72" height="9" rx="2.5" fill="#E2B35A" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="180.0" y="298" width="60" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="181.0" y="285" width="64" height="10" rx="2.5" fill="#5E9ED6" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="187.0" y="287" width="52" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="176.0" y="275" width="70" height="9" rx="2.5" fill="#B84A62" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="182.0" y="277" width="58" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="183.0" y="264" width="62" height="10" rx="2.5" fill="#D96B43" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="189.0" y="266" width="50" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="176.0" y="254" width="68" height="9" rx="2.5" fill="#4DA89B" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="182.0" y="256" width="56" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="183.0" y="244" width="60" height="9" rx="2.5" fill="#8E7CC3" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="189.0" y="246" width="48" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="179.0" y="233" width="64" height="10" rx="2.5" fill="#E2B35A" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="185.0" y="235" width="52" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="185.0" y="223" width="58" height="9" rx="2.5" fill="#C98D57" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="191.0" y="225" width="46" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="180.0" y="213" width="62" height="9" rx="2.5" fill="#73B87E" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="186.0" y="215" width="50" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="185.0" y="203" width="56" height="9" rx="2.5" fill="#B84A62" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="191.0" y="205" width="44" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="181.0" y="193" width="58" height="9" rx="2.5" fill="#D96B43" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="187.0" y="195" width="46" height="2" rx="1" fill="rgba(246,241,231,0.28)"/><rect x="187.0" y="184" width="52" height="8" rx="2.5" fill="#E2B35A" stroke="rgba(14,13,11,0.45)" stroke-width="0.9"/><rect x="193.0" y="186" width="40" height="2" rx="1" fill="rgba(246,241,231,0.28)"/>
+    <text x="212" y="484" text-anchor="middle" fill="#E2B35A" font-size="11" font-weight="700" font-family="Inter, sans-serif">Kitap Kulesi</text>
+  </g>
+  <!-- Top crown star & height callout -->
+  <line x1="154" y1="184" x2="270" y2="184" stroke="#E2B35A" stroke-dasharray="4 4" stroke-width="1.2"/>
+  <rect x="132" y="140" width="160" height="34" rx="17" fill="rgba(14,13,11,0.88)" stroke="#E2B35A" stroke-width="1.2"/>
+  <text x="212" y="161" text-anchor="middle" fill="#E2B35A" font-size="12.5" font-weight="700" font-family="Playfair Display, Georgia, serif">4,82 m · 80.397 sayfa</text>
+  <!-- Subtle vertical measure line -->
+  <line x1="274" y1="184" x2="274" y2="456" stroke="rgba(226,179,90,0.45)" stroke-width="1" stroke-dasharray="2 3"/>
+  <circle cx="274" cy="184" r="3" fill="#E2B35A"/>
+  <circle cx="274" cy="456" r="3" fill="#E2B35A"/>
+</svg>
+        </div>
+        <div class="trivia-grid">
+          <div class="trivia-card">
+            <div class="trivia-big">4,82 Metre</div>
+            <div class="trivia-title">Dev Bir Kitap Kulesi</div>
+            <div class="trivia-desc">80.397 sayfa üst üste konduğunda yaklaşık bir <strong>zürafa boyuna</strong> ya da <strong>iki katlı bir binaya</strong> ulaşıyor!</div>
+          </div>
+          <div class="trivia-card terra">
+            <div class="trivia-big">98,5 Tam Gün</div>
+            <div class="trivia-title">Tam Zamanlı Mesainin %113,7'i</div>
+            <div class="trivia-desc">Hiç uyumadan 98,5 gün aralıksız okuma; yıllık 2.080 saatlik tam zamanlı bir işin tamamından fazlası!</div>
+          </div>
+          <div class="trivia-card teal">
+            <div class="trivia-big">~20,1 Milyon</div>
+            <div class="trivia-title">Tahmini Kelime Sayısı</div>
+            <div class="trivia-desc">Sayfa başına ~250 kelime hesabıyla yaklaşık <strong>34 kez <em>Savaş ve Barış</em></strong> okumaya denk!</div>
+          </div>
+          <div class="trivia-card violet">
+            <div class="trivia-big">215 Uçuş</div>
+            <div class="trivia-title">Okyanus Aşırı Yolculuklar</div>
+            <div class="trivia-desc">2.364 saatlik süreyle <strong>İstanbul–New York</strong> arası ~215 uçuş ya da tam <strong>1.182 film</strong> izlenebilirdi.</div>
+          </div>
+          <div class="trivia-card burg">
+            <div class="trivia-big">%28,8 Gece</div>
+            <div class="trivia-title">Gece Kuşu İmzası</div>
+            <div class="trivia-desc">Tarihli 271 Storytel kitabının <strong>78 tanesi gece 00:00–05:59</strong> saatleri arasında tamamlandı.</div>
+          </div>
+          <div class="trivia-card">
+            <div class="trivia-big">78 Yıllık</div>
+            <div class="trivia-title">Baskı Yelpazesi (1948–2026)</div>
+            <div class="trivia-desc">En eski baskı <strong><em>Meselenin Özü</em> (1948)</strong> ile en güncel <strong>2026</strong> kitapları aynı listede buluştu.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 11: KAPAK GALERİSİ & ARAMA -->
+  <section class="slide" data-slide="11" data-title="368 Kitap Galerisi">
+    <div class="slide-inner" style="gap:12px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px;">
+        <div>
+          <div class="eyebrow">İnteraktif Arşiv · 344/368 Gerçek Kapak</div>
+          <h2 class="slide-title">2026 Kitap Kapak Galerisi</h2>
+        </div>
+      </div>
+      <div class="gallery-controls">
+        <input id="gal-search" class="g-input" type="search" placeholder="Kitap adı, yazar veya yayınevi ara...">
+        <select id="gal-cat" class="g-select">
+          <option value="">Tüm Kategoriler (368)</option>
+          <option value="Roman">Roman (233)</option>
+<option value="Klasikler">Klasikler (33)</option>
+<option value="Öykü">Öykü (30)</option>
+<option value="Kurgu Dışı">Kurgu Dışı (26)</option>
+<option value="Biyografi &amp; Anı">Biyografi &amp; Anı (24)</option>
+<option value="Psikoloji">Psikoloji (10)</option>
+<option value="Tarih">Tarih (8)</option>
+<option value="Çocuk &amp; Gençlik">Çocuk &amp; Gençlik (3)</option>
+<option value="Polisiye &amp; Gizem">Polisiye &amp; Gizem (1)</option>
+        </select>
+        <select id="gal-sort" class="g-select">
+          <option value="pages-desc">Sırala: En Uzun (Sayfa)</option>
+          <option value="sec-desc">Sırala: En Uzun (Süre)</option>
+          <option value="pages-asc">Sırala: En Kısa (Sayfa)</option>
+          <option value="title-asc">Sırala: A → Z</option>
+        </select>
+        <span id="gal-count" class="g-count">368 kitap</span>
+      </div>
+      <div class="gallery-scroll">
+        <div id="gal-grid" class="gallery-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAYT 12: KAPANIŞ -->
+  <section class="slide slide-finale" data-slide="12" data-title="Kapanış — 2027'ye">
+    <div class="finale-bg">
+<svg class="finale-svg" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="fn-bg" cx="50%" cy="64%" r="60%">
+      <stop offset="0%" stop-color="#3E1E26"/>
+      <stop offset="45%" stop-color="#1A1315"/>
+      <stop offset="100%" stop-color="#0E0D0B"/>
+    </radialGradient>
+    <radialGradient id="fn-bookglow" cx="50%" cy="78%" r="28%">
+      <stop offset="0%" stop-color="rgba(226,179,90,0.42)"/>
+      <stop offset="100%" stop-color="rgba(226,179,90,0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="810" fill="url(#fn-bg)"/>
+  <ellipse cx="720" cy="650" rx="460" ry="200" fill="url(#fn-bookglow)"/>
+  <!-- Constellation lines -->
+  <g stroke="rgba(226,179,90,0.22)" stroke-width="1">
+    <line x1="160" y1="180" x2="265" y2="128"/><line x1="265" y1="128" x2="365" y2="205"/>
+    <line x1="365" y1="205" x2="290" y2="305"/><line x1="1120" y1="170" x2="1210" y2="118"/>
+    <line x1="1210" y1="118" x2="1310" y2="210"/><line x1="1210" y1="118" x2="1180" y2="260"/>
+    <line x1="480" y1="110" x2="590" y2="85"/><line x1="870" y1="95" x2="970" y2="145"/>
+  </g>
+  <!-- Stars -->
+  <g fill="#F6F1E7" opacity="0.72">
+    <circle cx="160" cy="180" r="2.2"/><circle cx="265" cy="128" r="2.6"/><circle cx="365" cy="205" r="1.8"/>
+    <circle cx="290" cy="305" r="2"/><circle cx="1120" cy="170" r="2.4"/><circle cx="1210" cy="118" r="3"/>
+    <circle cx="1310" cy="210" r="2"/><circle cx="1180" cy="260" r="1.8"/><circle cx="480" cy="110" r="2"/>
+    <circle cx="590" cy="85" r="2.4"/><circle cx="870" cy="95" r="2.2"/><circle cx="970" cy="145" r="1.8"/>
+    <circle cx="105" cy="410" r="1.4"/><circle cx="220" cy="520" r="1.5"/><circle cx="1340" cy="420" r="1.6"/>
+    <circle cx="1270" cy="540" r="1.3"/><circle cx="410" cy="360" r="1.4"/><circle cx="1040" cy="330" r="1.5"/>
+    <circle cx="720" cy="70" r="1.8"/><circle cx="640" cy="190" r="1.2"/><circle cx="810" cy="200" r="1.2"/>
+  </g>
+  <!-- Rising origami birds -->
+  <g opacity="0.82">
+    <polygon points="620,520 652,500 634,532" fill="#E2B35A"/>
+    <polygon points="652,500 668,518 634,532" fill="#F6F1E7" opacity="0.85"/>
+    <polygon points="790,480 828,464 804,502" fill="#E2B35A"/>
+    <polygon points="828,464 842,486 804,502" fill="#F6F1E7" opacity="0.82"/>
+    <polygon points="520,400 562,380 536,420" fill="#E2B35A" opacity="0.72"/>
+    <polygon points="562,380 578,402 536,420" fill="#F6F1E7" opacity="0.65"/>
+    <polygon points="900,360 946,342 918,382" fill="#E2B35A" opacity="0.68"/>
+    <polygon points="946,342 960,364 918,382" fill="#F6F1E7" opacity="0.62"/>
+    <polygon points="440,260 478,246 456,276" fill="#E2B35A" opacity="0.48"/>
+    <polygon points="990,235 1030,220 1006,252" fill="#E2B35A" opacity="0.48"/>
+  </g>
+  <!-- Glowing open antique book silhouette -->
+  <g transform="translate(720,665)">
+    <path d="M-210,18 Q-105,-36 0,4 Q105,-36 210,18 L196,46 Q98,-4 0,32 Q-98,-4 -196,46 Z" fill="#2A211B" stroke="#E2B35A" stroke-opacity="0.55" stroke-width="1.4"/>
+    <path d="M-192,10 Q-102,-44 0,-2 L0,22 Q-98,-18 -186,28 Z" fill="#F6F1E7" opacity="0.16"/>
+    <path d="M192,10 Q102,-44 0,-2 L0,22 Q98,-18 186,28 Z" fill="#F6F1E7" opacity="0.12"/>
+    <line x1="0" y1="-2" x2="0" y2="32" stroke="#E2B35A" stroke-width="2" opacity="0.75"/>
+  </g>
+</svg></div>
+    <div class="finale-overlay"></div>
+    <div class="finale-content">
+      <div class="eyebrow" style="justify-content:center;">Tebrikler · 2026 Tamamlandı</div>
+      <h1 class="hero-title">Her Sayfada Yeni Bir<br><span>Dünya Açıldı</span></h1>
+      <p class="hero-desc" style="text-align:center; margin-top:4px;">
+        Bir yıl içine sığdırılan yüzlerce hikâye, düşünce, araştırma ve sesli yolculuk.
+        2027'nin raflarında yeni keşifler ve nice unutulmaz kitaplar dileriz.
+      </p>
+      <div class="finale-stats">
+        <span>368 Kitap</span>·
+        <span>233 Yazar</span>·
+        <span>80.397 Sayfa</span>·
+        <span>2.364,3 Saat</span>
+      </div>
+      <div class="finale-actions">
+        <button class="btn-primary" onclick="window.print()">PDF / Yazdır</button>
+        <a class="btn-ghost" href="index.html">← Kitaplığa Dön</a>
+        <button class="btn-ghost" onclick="goSlide(0)">Başa Dön</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- KONTROL ÇUBUĞU -->
+<div id="controls">
+  <a class="ctrl-btn" href="index.html" style="text-decoration:none;" title="Ana Kitaplığa Dön">← Kitaplık</a>
+  <button class="ctrl-btn" id="btn-prev" title="Önceki (←)">← Önceki</button>
+  <div id="progress-track" title="Slayt konumuna atla"><div id="progress-fill"></div></div>
+  <span id="slide-counter">1 / 12</span>
+  <button class="ctrl-btn" id="btn-next" title="Sonraki (→ / Space)">Sonraki →</button>
+  <button class="ctrl-btn" id="btn-grid" title="Tüm Slaytlar (G)">⊞ Slaytlar</button>
+  <button class="ctrl-btn" id="btn-full" title="Tam Ekran (F)">⛶</button>
+  <button class="ctrl-btn" onclick="window.print()" title="PDF / Yazdır">⎙</button>
+</div>
+
+<!-- SLAYT IZGARASI -->
+<div id="overview">
+  <div class="ov-header">
+    <div class="ov-title">Slayt Seçimi</div>
+    <button class="ctrl-btn" id="ov-close">✕ Kapat (Esc)</button>
+  </div>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+
+<!-- TOOLTIP -->
+<div id="tooltip"></div>
+
+<script>
+const DATA = {"totalBooks": 368, "githubCoverBase": "https://sonsuztravma.github.io/Okunanlar/kapaklar/", "pageHist": [{"label": "<100", "count": 51}, {"label": "100–199", "count": 128}, {"label": "200–299", "count": 101}, {"label": "300–399", "count": 63}, {"label": "400–499", "count": 17}, {"label": "500+", "count": 8}], "durHist": [{"label": "<2s", "count": 34}, {"label": "2–4s", "count": 83}, {"label": "4–6s", "count": 80}, {"label": "6–8s", "count": 53}, {"label": "8–10s", "count": 49}, {"label": "10–15s", "count": 58}, {"label": "15s+", "count": 11}], "avgPages": 218.5, "medPages": 200.0, "avgHours": 6.42, "medHours": 5.77, "monthly": [{"month": "Oca", "full": "Ocak", "books": 11, "hours": 62.5}, {"month": "Şub", "full": "Şubat", "books": 14, "hours": 104.6}, {"month": "Mar", "full": "Mart", "books": 10, "hours": 50.2}, {"month": "Nis", "full": "Nisan", "books": 15, "hours": 96.7}, {"month": "May", "full": "Mayıs", "books": 15, "hours": 83.4}, {"month": "Haz", "full": "Haziran", "books": 18, "hours": 98.5}, {"month": "Tem", "full": "Temmuz", "books": 19, "hours": 125.8}, {"month": "Ağu", "full": "Ağustos", "books": 21, "hours": 91.9}, {"month": "Eyl", "full": "Eylül", "books": 24, "hours": 119.6}, {"month": "Eki", "full": "Ekim", "books": 42, "hours": 257.1}, {"month": "Kas", "full": "Kasım", "books": 45, "hours": 310.7}, {"month": "Ara", "full": "Aralık", "books": 37, "hours": 182.1}], "weekday": [{"day": "Pzt", "full": "Pazartesi", "books": 28}, {"day": "Sal", "full": "Salı", "books": 36}, {"day": "Çar", "full": "Çarşamba", "books": 41}, {"day": "Per", "full": "Perşembe", "books": 34}, {"day": "Cum", "full": "Cuma", "books": 41}, {"day": "Cmt", "full": "Cumartesi", "books": 46}, {"day": "Paz", "full": "Pazar", "books": 45}], "tod": [{"label": "Öğle (12–17)", "short": "Öğle", "books": 121, "color": "#E2B35A", "pct": 44.6}, {"label": "Gece (00–05)", "short": "Gece", "books": 78, "color": "#8E7CC3", "pct": 28.8}, {"label": "Akşam (18–23)", "short": "Akşam", "books": 46, "color": "#D96B43", "pct": 17.0}, {"label": "Sabah (06–11)", "short": "Sabah", "books": 26, "color": "#4DA89B", "pct": 9.6}], "authorsBooks": [{"author": "Eduardo Galeano", "books": 12, "pages": 3672, "hours": 109.6, "cover": "ELV3cb762aea9_b.jpg"}, {"author": "Hasan Ali Toptaş", "books": 10, "pages": 2496, "hours": 74.5, "cover": "ELV113d450275_b.jpg"}, {"author": "Reşat Nuri Güntekin", "books": 8, "pages": 1420, "hours": 51.8, "cover": "9789751050816_s.jpg"}, {"author": "Sait Faik Abasıyanık", "books": 8, "pages": 786, "hours": 22.3, "cover": "9789152186800_b.jpg"}, {"author": "Buket Uzuner", "books": 7, "pages": 2778, "hours": 84.2, "cover": "9789152114605_b.jpg"}, {"author": "Yaşar Kemal", "books": 7, "pages": 1892, "hours": 63.0, "cover": "9789181332308_s.jpg"}, {"author": "Ayfer Tunç", "books": 5, "pages": 1834, "hours": 54.8, "cover": "ELV9e1b38811e_b.jpg"}, {"author": "Bige Güven Kızılay", "books": 5, "pages": 1752, "hours": 50.0, "cover": "9789751051233_b.jpg"}, {"author": "Sevgi Soysal", "books": 5, "pages": 988, "hours": 29.5, "cover": "KITAP9b1508ac94_s.jpg"}, {"author": "Hüseyin Rahmi Gürpınar", "books": 5, "pages": 824, "hours": 22.2, "cover": "9786258672947_b.jpg"}, {"author": "Hakan Bıçakcı", "books": 5, "pages": 818, "hours": 20.6, "cover": "9789180125857_b.jpg"}, {"author": "Eric Emmanuel Schmitt", "books": 5, "pages": 310, "hours": 7.1, "cover": "9786258593853_b.jpg"}], "authorsPages": [{"author": "Eduardo Galeano", "books": 12, "pages": 3672, "hours": 109.6, "cover": "ELV3cb762aea9_b.jpg"}, {"author": "Buket Uzuner", "books": 7, "pages": 2778, "hours": 84.2, "cover": "9789152114605_b.jpg"}, {"author": "Hasan Ali Toptaş", "books": 10, "pages": 2496, "hours": 74.5, "cover": "ELV113d450275_b.jpg"}, {"author": "Yaşar Kemal", "books": 7, "pages": 1892, "hours": 63.0, "cover": "9789181332308_s.jpg"}, {"author": "Ayfer Tunç", "books": 5, "pages": 1834, "hours": 54.8, "cover": "ELV9e1b38811e_b.jpg"}, {"author": "Bige Güven Kızılay", "books": 5, "pages": 1752, "hours": 50.0, "cover": "9789751051233_b.jpg"}, {"author": "Reşat Nuri Güntekin", "books": 8, "pages": 1420, "hours": 51.8, "cover": "9789751050816_s.jpg"}, {"author": "Oğuz Atay", "books": 2, "pages": 1214, "hours": 39.4, "cover": "9789750528347_s.jpg"}, {"author": "Sevgi Soysal", "books": 5, "pages": 988, "hours": 29.5, "cover": "KITAP9b1508ac94_s.jpg"}, {"author": "Vedat Türkali", "books": 2, "pages": 880, "hours": 28.4, "cover": "9789179312107_b.jpg"}, {"author": "Elena Ferrante", "books": 2, "pages": 879, "hours": 25.2, "cover": "9789181280869_b.jpg"}, {"author": "Aslı E. Perker", "books": 3, "pages": 860, "hours": 25.8, "cover": "9789181286861_b.jpg"}], "authorsHours": [{"author": "Eduardo Galeano", "books": 12, "pages": 3672, "hours": 109.6, "cover": "ELV3cb762aea9_b.jpg"}, {"author": "Buket Uzuner", "books": 7, "pages": 2778, "hours": 84.2, "cover": "9789152114605_b.jpg"}, {"author": "Hasan Ali Toptaş", "books": 10, "pages": 2496, "hours": 74.5, "cover": "ELV113d450275_b.jpg"}, {"author": "Yaşar Kemal", "books": 7, "pages": 1892, "hours": 63.0, "cover": "9789181332308_s.jpg"}, {"author": "Ayfer Tunç", "books": 5, "pages": 1834, "hours": 54.8, "cover": "ELV9e1b38811e_b.jpg"}, {"author": "Reşat Nuri Güntekin", "books": 8, "pages": 1420, "hours": 51.8, "cover": "9789751050816_s.jpg"}, {"author": "Bige Güven Kızılay", "books": 5, "pages": 1752, "hours": 50.0, "cover": "9789751051233_b.jpg"}, {"author": "Oğuz Atay", "books": 2, "pages": 1214, "hours": 39.4, "cover": "9789750528347_s.jpg"}, {"author": "Sevgi Soysal", "books": 5, "pages": 988, "hours": 29.5, "cover": "KITAP9b1508ac94_s.jpg"}, {"author": "Vedat Türkali", "books": 2, "pages": 880, "hours": 28.4, "cover": "9789179312107_b.jpg"}, {"author": "Aslı E. Perker", "books": 3, "pages": 860, "hours": 25.8, "cover": "9789181286861_b.jpg"}, {"author": "Madeline Miller", "books": 2, "pages": 784, "hours": 25.2, "cover": "9786257650939_b.jpg"}], "ana": [{"name": "Roman", "books": 233, "pct": 63.3, "pages": 52914, "hours": 1545.7, "color": "#E2B35A"}, {"name": "Klasikler", "books": 33, "pct": 9.0, "pages": 7139, "hours": 227.4, "color": "#D96B43"}, {"name": "Öykü", "books": 30, "pct": 8.2, "pages": 3770, "hours": 105.4, "color": "#4DA89B"}, {"name": "Kurgu Dışı", "books": 26, "pct": 7.1, "pages": 5379, "hours": 157.3, "color": "#B84A62"}, {"name": "Biyografi & Anı", "books": 24, "pct": 6.5, "pages": 5704, "hours": 164.0, "color": "#8E7CC3"}, {"name": "Psikoloji", "books": 10, "pct": 2.7, "pages": 2582, "hours": 77.8, "color": "#5E9ED6"}, {"name": "Tarih", "books": 8, "pct": 2.2, "pages": 2464, "hours": 74.8, "color": "#C98D57"}, {"name": "Çocuk & Gençlik", "books": 3, "pct": 0.8, "pages": 309, "hours": 7.6, "color": "#73B87E"}, {"name": "Polisiye & Gizem", "books": 1, "pct": 0.3, "pages": 136, "hours": 4.4, "color": "#A9A091"}], "alt": [{"name": "Çağdaş Roman", "books": 51}, {"name": "Gizem & Suç", "books": 32}, {"name": "Aşk & İlişkiler", "books": 31}, {"name": "Dünya Klasikleri", "books": 23}, {"name": "Çağdaş Öykü", "books": 23}, {"name": "Tarihî Roman", "books": 21}, {"name": "Yaşam Öyküsü & Anı", "books": 15}, {"name": "Çeviri Roman", "books": 15}, {"name": "Toplumsal Roman", "books": 14}, {"name": "Fantastik", "books": 14}, {"name": "Psikolojik Roman", "books": 13}, {"name": "Savaş Romanı", "books": 11}], "pubs": [{"name": "İletişim Yayınları", "books": 35}, {"name": "Everest Yayınları", "books": 25}, {"name": "Can Yayınları", "books": 25}, {"name": "Doğan Kitap", "books": 24}, {"name": "Kapra Yayıncılık", "books": 19}, {"name": "İnkılap Kitabevi", "books": 16}, {"name": "Sel Yayıncılık", "books": 13}, {"name": "Yapı Kredi Yayınları", "books": 12}, {"name": "Destek Yayınları", "books": 11}, {"name": "Kuartet Yayınları", "books": 9}], "gallery": [{"t": "Zümrüt'ü Anka", "a": "Melek Madanoğlu", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 163, "sec": 18354, "hms": "05:05:54", "y": 2024, "pub": "Varyant Yayıncılık", "src": "Storytel", "img": "9786259524566_s.jpg"}, {"t": "Ah Minel Hayat", "a": "Gözde Demirel", "c": "Roman", "s": "Savaş Romanı", "p": 96, "sec": 8582, "hms": "02:23:02", "y": 2017, "pub": "Mylos Kitap", "src": "Storytel", "img": "9789179097363_b.jpg"}, {"t": "Uyuşma", "a": "Elif Derviş", "c": "Roman", "s": "Taşra & Köy Romanı", "p": 116, "sec": 9043, "hms": "02:30:43", "y": 2025, "pub": "Bilgi Yayınevi", "src": "Storytel", "img": "9789180845281_b.jpg"}, {"t": "Kayıp Hayaller Koruyucusu", "a": "Bige Güven Kızılay", "c": "Roman", "s": "Aile Romanı", "p": 280, "sec": 28819, "hms": "08:00:19", "y": 2025, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751051233_b.jpg"}, {"t": "Görülmemiş Mektuplar", "a": "Hazal Yılmaz", "c": "Roman", "s": "Aşk & İlişkiler", "p": 160, "sec": 14202, "hms": "03:56:42", "y": 2020, "pub": "Karakarga Yayınları", "src": "Storytel", "img": "9789152143476_b.jpg"}, {"t": "Leyla, Sert Bir Nota", "a": "Anıl Nişancalı", "c": "Roman", "s": "Savaş Romanı", "p": 176, "sec": 18885, "hms": "05:14:45", "y": 2017, "pub": "Mylos Kitap", "src": "Storytel", "img": "9789179097479_b.jpg"}, {"t": "Kör Mağara Balıkları", "a": "Esra Kahraman", "c": "Roman", "s": "Gizem & Suç", "p": 256, "sec": 21242, "hms": "05:54:02", "y": 2021, "pub": "Ayrıntı Yayınları", "src": "Storytel", "img": "9789180845335_b.jpg"}, {"t": "Faili Malum", "a": "Saba Altınsay", "c": "Roman", "s": "Gizem & Suç", "p": 224, "sec": 25244, "hms": "07:00:44", "y": 2022, "pub": "Düşbaz", "src": "Storytel", "img": "9789180619752_b.jpg"}, {"t": "İki Şehrin Hikâyesi", "a": "Charles Dickens", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 96, "sec": 10810, "hms": "03:00:10", "y": 2022, "pub": "Türkiye İş Bankası Kültür Yayınları", "src": "Storytel", "img": "9789152155905_s.jpg"}, {"t": "İstanbul Yalnızları", "a": "Selahattin Nehir", "c": "Roman", "s": "Tarihî Roman", "p": 216, "sec": 21241, "hms": "05:54:01", "y": 2015, "pub": "Editura", "src": "Storytel", "img": "9789179099220_b.jpg"}, {"t": "Uçarak Yok Olmak İsteyen Nergis", "a": "Bihter Dinçel", "c": "Roman", "s": "Aşk & İlişkiler", "p": 376, "sec": 39828, "hms": "11:03:48", "y": 2025, "pub": "Müptela", "src": "Storytel", "img": "9789181280128_b.jpg"}, {"t": "Keşke Unutsam", "a": "Bihter Dinçel", "c": "Roman", "s": "Aşk & İlişkiler", "p": 179, "sec": 15897, "hms": "04:24:57", "y": 2020, "pub": "Küsurat Yayınları", "src": "Storytel", "img": "9789152137901_b.jpg"}, {"t": "Gece Kelebeği - Perperık-A Söe", "a": "Haydar Karataş", "c": "Roman", "s": "Taşra & Köy Romanı", "p": 268, "sec": 30098, "hms": "08:21:38", "y": 2021, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789152147382_s.jpg"}, {"t": "Bir Gün, Gece", "a": "Mine G. Kırıkkanat", "c": "Roman", "s": "Gizem & Suç", "p": 122, "sec": 22253, "hms": "06:10:53", "y": 2018, "pub": "Kırmızı Kedi Yayınevi", "src": "Storytel", "img": "9789180852364_b.jpg"}, {"t": "Alaaddin'in Problemi", "a": "Ernst Jünger", "c": "Roman", "s": "Aşk & İlişkiler", "p": 112, "sec": 10662, "hms": "02:57:42", "y": 2010, "pub": "Kırmızı Yayınları", "src": "Storytel", "img": "9786258477467_b.jpg"}, {"t": "Lambalo Ve Kaşa", "a": "Mikheil Javakhishvili", "c": "Roman", "s": "Savaş Romanı", "p": 128, "sec": 12547, "hms": "03:29:07", "y": 2018, "pub": "Paris Yayınları", "src": "Storytel", "img": "9789180556309_b.jpg"}, {"t": "Ahmet", "a": "Aylin İşcan Yener", "c": "Roman", "s": "Savaş Romanı", "p": 198, "sec": 20887, "hms": "05:48:07", "y": 2021, "pub": "Mona Kitap", "src": "Storytel", "img": "9789178591879_b.jpg"}, {"t": "Dünyanın En Önemli Öğrencisi", "a": "Şermin Yaşar", "c": "Çocuk & Gençlik", "s": "Çocuk & Gençlik", "p": 69, "sec": 7811, "hms": "02:10:11", "y": 2024, "pub": "Taze Kitap", "src": "Storytel", "img": "9789180858847_s.jpg"}, {"t": "Ya Bir Gün Kavanoz Kapakları Biterse?", "a": "Şeyma Çekici", "c": "Öykü", "s": "Çağdaş Öykü", "p": 144, "sec": 11688, "hms": "03:14:48", "y": 2022, "pub": "Küsurat Yayınları", "src": "Storytel", "img": "9789180618199_b.jpg"}, {"t": "Söz Uçar Hasar Kalır", "a": "Devrim Yakut", "c": "Öykü", "s": "Aşk Öyküleri", "p": 128, "sec": 11888, "hms": "03:18:08", "y": 2022, "pub": "Küsurat Yayınları", "src": "Storytel", "img": "9789180624244_b.jpg"}, {"t": "Aile Mutluluğu", "a": "Lev Nikolayeviç Tolstoy", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 110, "sec": 12345, "hms": "03:25:45", "y": 2020, "pub": "Türkiye İş Bankası Kültür Yayınları", "src": "Storytel", "img": "9789180127721_s.jpg"}, {"t": "Gassalın Kızı", "a": "Hatice Cantürk", "c": "Roman", "s": "Çağdaş Roman", "p": 86, "sec": 9687, "hms": "02:41:27", "y": 2024, "pub": "BAM Kitap", "src": "Storytel", "img": "9786259484693_s.jpg"}, {"t": "Dağın Öteki Yüzü", "a": "Erendiz Atasü", "c": "Roman", "s": "Çağdaş Roman", "p": 304, "sec": 32095, "hms": "08:54:55", "y": 1999, "pub": "Bilgi Yayınevi", "src": "Storytel", "img": "9789180554404_b.jpg"}, {"t": "Hayat Kırıkları", "a": "Gökhan Yılmaz", "c": "Roman", "s": "Çağdaş Roman", "p": 137, "sec": 15440, "hms": "04:17:20", "y": 2019, "pub": "Kerasus Yayınları", "src": "Storytel", "img": "9786057914323_s.jpg"}, {"t": "Dinle Sebastian", "a": "Fulya Canşen", "c": "Roman", "s": "Çağdaş Roman", "p": 163, "sec": 18305, "hms": "05:05:05", "y": 2023, "pub": "Karakarga Yayınları", "src": "Storytel", "img": "9789180618984_s.jpg"}, {"t": "Gece Denizi", "a": "Şebnem Soral Tamer", "c": "Roman", "s": "Göç & Sürgün", "p": 160, "sec": 13566, "hms": "03:46:06", "y": 2022, "pub": "Kafka Kitap", "src": "Storytel", "img": "9786254142161_b.jpg"}, {"t": "İşte Geldim Deniz Kenarı", "a": "Selçuk Altun", "c": "Roman", "s": "Gizem & Suç", "p": 176, "sec": 21853, "hms": "06:04:13", "y": 2023, "pub": "Türkiye İş Bankası Kültür Yayınları", "src": "Storytel", "img": "9789180901284_b.jpg"}, {"t": "Ardıç Ağacının Altında", "a": "Selçuk Altun", "c": "Roman", "s": "Gizem & Suç", "p": 276, "sec": 35578, "hms": "09:52:58", "y": 2025, "pub": "Türkiye İş Bankası Kültür Yayınları", "src": "Storytel", "img": "9789180901291_b.jpg"}, {"t": "Ayrılık Çeşmesi Sokağı", "a": "Selçuk Altun", "c": "Roman", "s": "Gizem & Suç", "p": 148, "sec": 17210, "hms": "04:46:50", "y": 2020, "pub": "Türkiye İş Bankası Kültür Yayınları", "src": "Storytel", "img": "9789180901277_b.jpg"}, {"t": "Haziran Senfonisi", "a": "Selahattin Nehir", "c": "Roman", "s": "Tarihî Roman", "p": 408, "sec": 44601, "hms": "12:23:21", "y": 2018, "pub": "Altın Kitaplar", "src": "Storytel", "img": "9789179099244_b.jpg"}, {"t": "İstanbullular", "a": "Buket Uzuner", "c": "Roman", "s": "Tarihî Roman", "p": 536, "sec": 57948, "hms": "16:05:48", "y": 2024, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789152114605_b.jpg"}, {"t": "Kültürdeki Huzursuzluk", "a": "Sigmund Freud", "c": "Kurgu Dışı", "s": "Genel Kurgu Dışı", "p": 168, "sec": 15962, "hms": "04:26:02", "y": 2021, "pub": "Say Yayınları", "src": "Storytel", "img": "9786050200065_b.jpg"}, {"t": "Kuantum Görelilik Kütleçekimi: Yeni Fiziğin Püf Noktaları", "a": "Furkan Semih Dündar", "c": "Kurgu Dışı", "s": "Genel Kurgu Dışı", "p": 45, "sec": 5079, "hms": "01:24:39", "y": 2026, "pub": "Say Yayınları", "src": "Storytel", "img": "9786050208092_s.jpg"}, {"t": "Kahvaltı Sofrası", "a": "Defne Suman", "c": "Roman", "s": "Aşk & İlişkiler", "p": 360, "sec": 40661, "hms": "11:17:41", "y": 2018, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786050959833_b.jpg"}, {"t": "Behice'nin Yarım Kalan İşleri", "a": "Sinem Sal", "c": "Roman", "s": "Savaş Romanı", "p": 232, "sec": 23341, "hms": "06:29:01", "y": 2023, "pub": "Karakarga Yayınları", "src": "Storytel", "img": "9789180846936_b.jpg"}, {"t": "Burası Radyo Şarampol", "a": "Şükran Yiğit", "c": "Roman", "s": "Aşk & İlişkiler", "p": 291, "sec": 33263, "hms": "09:14:23", "y": 2021, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180436465_b.jpg"}, {"t": "Yalnız Denizin Fethi: Bir Ada Masalı", "a": "Bahadır Karasulu", "c": "Roman", "s": "Çağdaş Roman", "p": 64, "sec": 7238, "hms": "02:00:38", "y": 2026, "pub": "BAM Kitap", "src": "Storytel", "img": "9786256423770_s.jpg"}, {"t": "Kroyçer Sonat", "a": "Lev Nikolayeviç Tolstoy", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 106, "sec": 11938, "hms": "03:18:58", "y": 2020, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180125765_s.jpg"}, {"t": "Ölmez Otu", "a": "Yaşar Kemal", "c": "Roman", "s": "Taşra & Köy Romanı", "p": 364, "sec": 40900, "hms": "11:21:40", "y": 2026, "pub": "Yapı Kredi Yayınları", "src": "Storytel", "img": "9789181332308_s.jpg"}, {"t": "Madam Bovary", "a": "Gustave Flaubert", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 389, "sec": 48278, "hms": "13:24:38", "y": 2021, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9789179098278_b.jpg"}, {"t": "Yüzyıllık Yalnızlık", "a": "Gabriel García Márquez", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 480, "sec": 51755, "hms": "14:22:35", "y": 2011, "pub": "Ali & Nino Yayıncılık", "src": "Storytel", "img": "9789750768156_b.jpg"}, {"t": "Muhteşem Gatsby", "a": "F. Scott Fitzgerald", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 184, "sec": 23040, "hms": "06:24:00", "y": 2020, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9789152117125_b.jpg"}, {"t": "Yarım", "a": "Murat Eken", "c": "Öykü", "s": "Çağdaş Öykü", "p": 254, "sec": 28625, "hms": "07:57:05", "y": 2026, "pub": "Storytel Original", "src": "Storytel", "img": "9789168571126_s.jpg"}, {"t": "Uyumsuz Defne Kaman'ın Maceraları: Toprak", "a": "Buket Uzuner", "c": "Roman", "s": "Bilim Kurgu", "p": 560, "sec": 56260, "hms": "15:37:40", "y": 2016, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789178591930_b.jpg"}, {"t": "Hiç Kimse", "a": "Mine G. Kırıkkanat", "c": "Roman", "s": "Gizem & Suç", "p": 196, "sec": 18929, "hms": "05:15:29", "y": 2018, "pub": "Kırmızı Kedi Yayınevi", "src": "Storytel", "img": "9789180852371_b.jpg"}, {"t": "Uyumsuz Defne Kaman'ın Maceraları: Su", "a": "Buket Uzuner", "c": "Roman", "s": "Gizem & Suç", "p": 344, "sec": 38270, "hms": "10:37:50", "y": 2026, "pub": "Everest Yayınları", "src": "Storytel", "img": "9786052231456_b.jpg"}, {"t": "Balık İzlerinin Sesi", "a": "Buket Uzuner", "c": "Roman", "s": "Aile Romanı", "p": 215, "sec": 19699, "hms": "05:28:19", "y": 2021, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789152114582_b.jpg"}, {"t": "Nilgün Marmara - Yabancıların En Yakınıydın Sen", "a": "Betül Şükür", "c": "Biyografi & Anı", "s": "Edebiyatçı Yaşamları", "p": 76, "sec": 8562, "hms": "02:22:42", "y": 2022, "pub": "Destek Yayınları", "src": "Storytel", "img": "9789180437530_s.jpg"}, {"t": "Ölümden Beter", "a": "Çağatay Küpçü", "c": "Polisiye & Gizem", "s": "Polisiye", "p": 136, "sec": 15800, "hms": "04:23:20", "y": 2023, "pub": "Destek Yayınları", "src": "Storytel", "img": "9786254418655_b.jpg"}, {"t": "Uzun Beyaz Bulut Gelibolu", "a": "Buket Uzuner", "c": "Roman", "s": "Tarihî Roman", "p": 323, "sec": 37027, "hms": "10:17:07", "y": 2026, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789178591909_b.jpg"}, {"t": "Kumral Ada Mavi Tuna", "a": "Buket Uzuner", "c": "Roman", "s": "Aşk & İlişkiler", "p": 500, "sec": 56784, "hms": "15:46:24", "y": 2025, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789178591916_b.jpg"}, {"t": "İsa Bu Köye Uğramadı", "a": "Carlo Levi", "c": "Roman", "s": "Toplumsal Roman", "p": 296, "sec": 33252, "hms": "09:14:12", "y": 2000, "pub": "Doğan Kitap", "src": "Storytel", "img": "9789180563819_b.jpg"}, {"t": "HınçAhınç", "a": "Figen Şakacı", "c": "Roman", "s": "Tarihî Roman", "p": 145, "sec": 13022, "hms": "03:37:02", "y": 2025, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180909730_b.jpg"}, {"t": "Uzun Bir Kışın En Karanlık Gecesi", "a": "Barbaros Altuğ", "c": "Roman", "s": "Gizem & Suç", "p": 80, "sec": 4265, "hms": "01:11:05", "y": 2025, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789181280845_b.jpg"}, {"t": "Bir Ömrün Takvimi", "a": "Can Gürses", "c": "Roman", "s": "Savaş Romanı", "p": 352, "sec": 42217, "hms": "11:43:37", "y": 2022, "pub": "Ayrıntı Yayınları", "src": "Storytel", "img": "9789180842396_b.jpg"}, {"t": "Yağmur Çiseliyor", "a": "Osman Balcıgil", "c": "Roman", "s": "Tarihî Roman", "p": 400, "sec": 35281, "hms": "09:48:01", "y": 2025, "pub": "Destek Yayınları", "src": "Storytel", "img": "9789180858311_b.jpg"}, {"t": "Körler Ülkesi", "a": "H.G. Wells", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 33, "sec": 3679, "hms": "01:01:19", "y": 2020, "pub": "Kolektif Kitap", "src": "Storytel", "img": "9789179734435_s.jpg"}, {"t": "Hayatta Kalanlar", "a": "Alex Schulman", "c": "Roman", "s": "Psikolojik Roman", "p": 224, "sec": 25236, "hms": "07:00:36", "y": 2022, "pub": "Timaş Yayınları", "src": "Storytel", "img": "9789180856171_b.jpg"}, {"t": "Ölüler Kıraathanesi", "a": "Fatih Gezer", "c": "Roman", "s": "Psikolojik Roman", "p": 336, "sec": 32885, "hms": "09:08:05", "y": 2026, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789181332414_b.jpg"}, {"t": "Denizkızı Masalı", "a": "Ece Eskiköy", "c": "Roman", "s": "Çağdaş Roman", "p": 138, "sec": 15526, "hms": "04:18:46", "y": 2023, "pub": "25m2 Kitap", "src": "Storytel", "img": "9786057262899_s.jpg"}, {"t": "Mahir Efendinin Papağanı", "a": "Arzu Alkan Ateş", "c": "Öykü", "s": "Çağdaş Öykü", "p": 100, "sec": 9368, "hms": "02:36:08", "y": 2026, "pub": "Mahal Edebiyat", "src": "Storytel", "img": "9789180298407_b.jpg"}, {"t": "Sputnik Sevgilim", "a": "Haruki Murakami", "c": "Roman", "s": "Aşk & İlişkiler", "p": 224, "sec": 24302, "hms": "06:45:02", "y": 2016, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786258593884_b.jpg"}, {"t": "İhtilali Nasıl Yaptık", "a": "Aziz Nesin", "c": "Roman", "s": "Çağdaş Roman", "p": 160, "sec": 14473, "hms": "04:01:13", "y": 2005, "pub": "Nesin Yayınevi", "src": "Storytel", "img": "9789179739881_b.jpg"}, {"t": "Yetmiş Yaşım Merhaba", "a": "Aziz Nesin", "c": "Öykü", "s": "Psikolojik Öykü", "p": 160, "sec": 17277, "hms": "04:47:57", "y": 2008, "pub": "Nesin Yayınevi", "src": "Storytel", "img": "9789179891381_b.jpg"}, {"t": "Hayvan Deyip De Geçme", "a": "Aziz Nesin", "c": "Öykü", "s": "Çağdaş Öykü", "p": 224, "sec": 17063, "hms": "04:44:23", "y": 2005, "pub": "Nesin Yayınevi", "src": "Storytel", "img": "9789179739850_b.jpg"}, {"t": "Palto", "a": "Nikolay Gogol", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 37, "sec": 4131, "hms": "01:08:51", "y": 2024, "pub": "Muvo Yayınları", "src": "Storytel", "img": "9786256097704_s.jpg"}, {"t": "Kıymetli Şeylerin Tanzimi", "a": "Sezen Ünlüönen", "c": "Roman", "s": "Tarihî Roman", "p": 248, "sec": 20640, "hms": "05:44:00", "y": 2018, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180133708_b.jpg"}, {"t": "Perde Kapanmasa Görecektiniz", "a": "Deniz Yüce Başarır", "c": "Biyografi & Anı", "s": "Sanat İnsanları", "p": 358, "sec": 40250, "hms": "11:10:50", "y": 2022, "pub": "İBB Yayınları", "src": "Storytel", "img": "9789180558631_s.jpg"}, {"t": "Y", "a": "Cem Akaş", "c": "Roman", "s": "Toplumsal Roman", "p": 176, "sec": 15594, "hms": "04:19:54", "y": 2018, "pub": "Can Yayınları", "src": "Storytel", "img": "9789180554572_b.jpg"}, {"t": "Eski İstanbul'un Müziği", "a": "Sermet Muhtar Alus", "c": "Tarih", "s": "Genel Tarih", "p": 192, "sec": 20871, "hms": "05:47:51", "y": 2025, "pub": "Pan Yayıncılık", "src": "Storytel", "img": "9789181287271_b.jpg"}, {"t": "Dokuzuncu Hariciye Koğuşu", "a": "Peyami Safa", "c": "Roman", "s": "Psikolojik Roman", "p": 112, "sec": 9798, "hms": "02:43:18", "y": 2023, "pub": "Ötüken Neşriyat", "src": "Storytel", "img": "9789179414955_b.jpg"}, {"t": "Ölmeyi Bilen Adam - Muhsin Ertuğrul", "a": "Ayşegül Çelik", "c": "Biyografi & Anı", "s": "Sanat İnsanları", "p": 284, "sec": 31977, "hms": "08:52:57", "y": 2021, "pub": "Can Yayınları", "src": "Storytel", "img": "9789152147405_s.jpg"}, {"t": "Geçmişle Bugünü Buluşturan Kadın - Halet Çambel", "a": "Nacide Berber", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 25, "sec": 2799, "hms": "00:46:39", "y": 2021, "pub": "Final Kültür Sanat Yayınları", "src": "Storytel", "img": "9786257688222_s.jpg"}, {"t": "Baba Öyküler", "a": "Jehan Barbur", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 360, "sec": 42808, "hms": "11:53:28", "y": 2017, "pub": "Ot Kitap", "src": "Storytel", "img": "9789180615815_b.jpg"}, {"t": "Cahit Zarifoğlu - Bize Sözlerimizden Çok Yüreğimizden Anlayan Gerek", "a": "Seda Eroğlu", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 99, "sec": 11089, "hms": "03:04:49", "y": 2022, "pub": "Destek Yayınları", "src": "Storytel", "img": "9789180437547_s.jpg"}, {"t": "Ölüm Kurabiye Ve Lalala", "a": "Ekin Firdevs Küçüker", "c": "Roman", "s": "Çağdaş Roman", "p": 236, "sec": 15156, "hms": "04:12:36", "y": 2025, "pub": "Destek Yayınları", "src": "Storytel", "img": "9786255942524_b.jpg"}, {"t": "Uzun Sürmüş Bir Yaz", "a": "Nedim Gürsel", "c": "Roman", "s": "Psikolojik Roman", "p": 136, "sec": 13470, "hms": "03:44:30", "y": 2013, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786050924183_b.jpg"}, {"t": "Milarepa", "a": "Eric Emmanuel Schmitt", "c": "Roman", "s": "Çeviri Roman", "p": 48, "sec": 3336, "hms": "00:55:36", "y": 2026, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786258593853_b.jpg"}, {"t": "Canım Şeytan", "a": "Berkan M. Şimşek", "c": "Roman", "s": "Gizem & Suç", "p": 378, "sec": 34326, "hms": "09:32:06", "y": 2021, "pub": "Alfa Yayınları", "src": "Storytel", "img": "9789181283266_b.jpg"}, {"t": "Göl Kıyısında Leyla", "a": "Demet Cengiz", "c": "Roman", "s": "Fantastik", "p": 248, "sec": 25690, "hms": "07:08:10", "y": 2025, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789181287752_b.jpg"}, {"t": "Bayan Ming'in Hiç Olmayan On Çocuğu", "a": "Eric Emmanuel Schmitt", "c": "Roman", "s": "Taşra & Köy Romanı", "p": 72, "sec": 6086, "hms": "01:41:26", "y": 2025, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786256666986_b.jpg"}, {"t": "Mösyö İbrahim Ve Kuran'ın Çiçekleri", "a": "Eric Emmanuel Schmitt", "c": "Roman", "s": "Aile Romanı", "p": 38, "sec": 4274, "hms": "01:11:14", "y": 2026, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786258593846_s.jpg"}, {"t": "Madam Pylinska Ve Chopin'in Sırrı", "a": "Eric Emmanuel Schmitt", "c": "Roman", "s": "Fantastik", "p": 80, "sec": 6770, "hms": "01:52:50", "y": 2025, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786258593860_b.jpg"}, {"t": "Oscar Ve Pembeli Meleği", "a": "Eric Emmanuel Schmitt", "c": "Roman", "s": "Aşk & İlişkiler", "p": 72, "sec": 4967, "hms": "01:22:47", "y": 2026, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786258593877_b.jpg"}, {"t": "Acı Otlar", "a": "Marga Minco", "c": "Roman", "s": "Savaş Romanı", "p": 144, "sec": 7195, "hms": "01:59:55", "y": 2023, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786256570658_b.jpg"}, {"t": "Son Hediye", "a": "Abdulrazak Gurnah", "c": "Roman", "s": "Göç & Sürgün", "p": 284, "sec": 36618, "hms": "10:10:18", "y": 2017, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180448215_b.jpg"}, {"t": "Atsineği", "a": "Ethel L. Voynich", "c": "Roman", "s": "Tarihî Roman", "p": 336, "sec": 41785, "hms": "11:36:25", "y": 2020, "pub": "Yordam Kitap", "src": "Storytel", "img": "9786051722115_b.jpg"}, {"t": "Hana", "a": "Alena Mornštajnová", "c": "Roman", "s": "Gizem & Suç", "p": 264, "sec": 34109, "hms": "09:28:29", "y": 2022, "pub": "25m2 KİTAP", "src": "Storytel", "img": "9786057157621_b.jpg"}, {"t": "Kağıttan Son Turna Kuşu", "a": "Kerry Drewery", "c": "Roman", "s": "Savaş Romanı", "p": 271, "sec": 12322, "hms": "03:25:22", "y": 2020, "pub": "Timaş Genç", "src": "Storytel", "img": "9789152198278_b.jpg"}, {"t": "Yer Demir Gök Bakır", "a": "Yaşar Kemal", "c": "Roman", "s": "Çağdaş Roman", "p": 356, "sec": 42130, "hms": "11:42:10", "y": 2000, "pub": "Yapı Kredi Yayınları", "src": "Storytel", "img": "9789181332292_b.jpg"}, {"t": "Tuhaf Bir Kadın", "a": "Leyla Erbil", "c": "Roman", "s": "Çağdaş Roman", "p": 158, "sec": 17363, "hms": "04:49:23", "y": 2000, "pub": "Can Yayınları", "src": "Storytel", "img": "9789180131674_b.jpg"}, {"t": "Karbon Başlangıçlar Ve Muhteşem Sonlar", "a": "Bener Karaçor", "c": "Roman", "s": "Çağdaş Roman", "p": 388, "sec": 43637, "hms": "12:07:17", "y": 2026, "pub": "Düşbaz", "src": "Storytel", "img": "9789181286694_s.jpg"}, {"t": "Cellat Mezarlığı", "a": "Aslı E. Perker", "c": "Roman", "s": "Gizem & Suç", "p": 310, "sec": 28473, "hms": "07:54:33", "y": 2017, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789181286861_b.jpg"}, {"t": "Patiska", "a": "Şilan Avcı", "c": "Roman", "s": "Çağdaş Roman", "p": 88, "sec": 9845, "hms": "02:44:05", "y": 2026, "pub": "Kuartet Yayınları", "src": "Storytel", "img": "9786258555813_s.jpg"}, {"t": "Hayvan Yemek", "a": "Jonathan Safran Foer", "c": "Kurgu Dışı", "s": "Yemek Kültürü", "p": 352, "sec": 30750, "hms": "08:32:30", "y": 2017, "pub": "Siren Yayınları", "src": "Storytel", "img": "9786055903817_b.jpg"}, {"t": "Tarihe Geçen Savunmalar", "a": "Ömür Uzel", "c": "Tarih", "s": "Genel Tarih", "p": 216, "sec": 14716, "hms": "04:05:16", "y": 2021, "pub": "Karakarga Yayınları", "src": "Storytel", "img": "9789180626378_b.jpg"}, {"t": "Tarih Boyunca Yemek Kültürü", "a": "Murat Belge", "c": "Tarih", "s": "Genel Tarih", "p": 400, "sec": 53103, "hms": "14:45:03", "y": 2024, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180125949_b.jpg"}, {"t": "Hiç Kimsenin Kenti", "a": "Tolga Gümüşay", "c": "Roman", "s": "Fantastik", "p": 220, "sec": 20960, "hms": "05:49:20", "y": 2026, "pub": "Remzi Kitabevi", "src": "Storytel", "img": "9789168570334_b.jpg"}, {"t": "Olağan İşler & Küçük Hikayeler", "a": "Reşat Nuri Güntekin", "c": "Klasikler", "s": "Türk Klasikleri", "p": 134, "sec": 15117, "hms": "04:11:57", "y": 2026, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050816_s.jpg"}, {"t": "Havadan Sudan", "a": "Aziz Nesin", "c": "Öykü", "s": "Çağdaş Öykü", "p": 143, "sec": 13340, "hms": "03:42:20", "y": 2005, "pub": "Nesin Yayınevi", "src": "Storytel", "img": "9789179739843_b.jpg"}, {"t": "Hayal Ağacım İğde", "a": "Bige Güven Kızılay", "c": "Kurgu Dışı", "s": "Genel Kurgu Dışı", "p": 216, "sec": 20353, "hms": "05:39:13", "y": 2025, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050946_b.jpg"}, {"t": "Kendine Ait", "a": "Burcu Özer Katmer", "c": "Roman", "s": "Çağdaş Roman", "p": 208, "sec": 22030, "hms": "06:07:10", "y": 2023, "pub": "Düşbaz", "src": "Storytel", "img": "9789180619769_b.jpg"}, {"t": "Acaip", "a": "Mahir Ünsal Eriş", "c": "Roman", "s": "Aşk & İlişkiler", "p": 184, "sec": 21320, "hms": "05:55:20", "y": 2023, "pub": "Can Yayınları", "src": "Storytel", "img": "9789180244183_b.jpg"}, {"t": "Dünya Bu Kadar", "a": "Mahir Ünsal Eriş", "c": "Roman", "s": "Savaş Romanı", "p": 192, "sec": 25862, "hms": "07:11:02", "y": 2025, "pub": "Doğan Kitap", "src": "Storytel", "img": "9789152160008_b.jpg"}, {"t": "Diğerleri", "a": "Mahir Ünsal Eriş", "c": "Roman", "s": "Toplumsal Roman", "p": 96, "sec": 9308, "hms": "02:35:08", "y": 2025, "pub": "Doğan Kitap", "src": "Storytel", "img": "9789152143469_b.jpg"}, {"t": "Tatil Kitabı", "a": "Mahir Ünsal Eriş", "c": "Roman", "s": "Gizem & Suç", "p": 240, "sec": 33016, "hms": "09:10:16", "y": 2024, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786255683922_b.jpg"}, {"t": "Yalnızlık Kime Benzer", "a": "Semih Gümüş", "c": "Roman", "s": "Aşk & İlişkiler", "p": 120, "sec": 12875, "hms": "03:34:35", "y": 2017, "pub": "Can Yayınları", "src": "Storytel", "img": "0409751000695_b.jpg"}, {"t": "Damga", "a": "Reşat Nuri Güntekin", "c": "Klasikler", "s": "Türk Klasikleri", "p": 128, "sec": 16304, "hms": "04:31:44", "y": 2025, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050373_b.jpg"}, {"t": "Gökyüzü", "a": "Reşat Nuri Güntekin", "c": "Klasikler", "s": "Türk Klasikleri", "p": 200, "sec": 28199, "hms": "07:49:59", "y": 2000, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050939_b.jpg"}, {"t": "Harabelerin Çiçeği", "a": "Reşat Nuri Güntekin", "c": "Klasikler", "s": "Türk Klasikleri", "p": 152, "sec": 19606, "hms": "05:26:46", "y": 2000, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050922_b.jpg"}, {"t": "Eylül", "a": "Mehmet Rauf", "c": "Klasikler", "s": "Türk Klasikleri", "p": 360, "sec": 34841, "hms": "09:40:41", "y": 2022, "pub": "Kırmızı Kedi Yayınevi", "src": "Storytel", "img": "9786256059375_b.jpg"}, {"t": "İçimde Yanan Nehir", "a": "Demet Cengiz", "c": "Roman", "s": "Fantastik", "p": 160, "sec": 15465, "hms": "04:17:45", "y": 2024, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789181287769_b.jpg"}, {"t": "Ötanazi Okulu", "a": "Maral Atmaca", "c": "Roman", "s": "Aile Romanı", "p": 498, "sec": 56032, "hms": "15:33:52", "y": 2026, "pub": "Ephesus Yayınları", "src": "Storytel", "img": "9789181283457_s.jpg"}, {"t": "Yalnız Uyuyanlar İçin", "a": "Cemil Kavukçu", "c": "Roman", "s": "Çağdaş Roman", "p": 112, "sec": 10077, "hms": "02:47:57", "y": 2024, "pub": "Can Yayınları", "src": "Storytel", "img": "0409751000701_b.jpg"}, {"t": "Maviye Boyanmış Sular", "a": "Cemil Kavukçu", "c": "Roman", "s": "Çağdaş Roman", "p": 136, "sec": 10956, "hms": "03:02:36", "y": 2023, "pub": "Can Yayınları", "src": "Storytel", "img": "0409751000589_b.jpg"}, {"t": "Kediler Güzel Uyanır", "a": "Yekta Kopan", "c": "Öykü", "s": "Çağdaş Öykü", "p": 128, "sec": 7821, "hms": "02:10:21", "y": 2024, "pub": "Can Yayınları", "src": "Storytel", "img": "9789180128209_b.jpg"}, {"t": "Bir De Baktım Yoksun", "a": "Yekta Kopan", "c": "Öykü", "s": "Mizahî Öykü", "p": 168, "sec": 15383, "hms": "04:16:23", "y": 2026, "pub": "Can Yayınları", "src": "Storytel", "img": "9789180128193_b.jpg"}, {"t": "Sıradan Bir Gün", "a": "Yekta Kopan", "c": "Roman", "s": "Çağdaş Roman", "p": 184, "sec": 18874, "hms": "05:14:34", "y": 2019, "pub": "Can Yayınları", "src": "Storytel", "img": "9789180128186_b.jpg"}, {"t": "Aile Çay Bahçesi", "a": "Yekta Kopan", "c": "Roman", "s": "Aile Romanı", "p": 144, "sec": 13348, "hms": "03:42:28", "y": 2024, "pub": "Can Yayınları", "src": "Storytel", "img": "9789180128179_b.jpg"}, {"t": "Canvermezler Tekkesi", "a": "Selim Nüzhet Gerçek", "c": "Roman", "s": "Tarihî Roman", "p": 120, "sec": 14763, "hms": "04:06:03", "y": 2025, "pub": "Türkiye İş Bankası Kültür Yayınları", "src": "Storytel", "img": "9786259105109_b.jpg"}, {"t": "Toprak, Çamur Ve Kalanlar: Babaların Mirası, Evlatların Enkazı", "a": "Hatice Cantürk", "c": "Öykü", "s": "Aile Öyküleri", "p": 33, "sec": 3706, "hms": "01:01:46", "y": 2026, "pub": "BAM Kitap", "src": "Storytel", "img": "9786259664217_s.jpg"}, {"t": "Hayatım - Bir Taşralının Hikayesi", "a": "Anton Pavloviç Çehov", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 115, "sec": 12973, "hms": "03:36:13", "y": 2026, "pub": "Ran Kitap", "src": "Storytel", "img": "9786258672961_s.jpg"}, {"t": "Candide Ya Da İyimserlik", "a": "Voltaire", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 224, "sec": 12574, "hms": "03:29:34", "y": 2020, "pub": "Cem Yayınevi", "src": "Storytel", "img": "9786257353632_b.jpg"}, {"t": "Boş Zaman", "a": "Hakan Bıçakcı", "c": "Roman", "s": "Psikolojik Roman", "p": 147, "sec": 13083, "hms": "03:38:03", "y": 2015, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180125857_b.jpg"}, {"t": "Uyku Sersemi", "a": "Hakan Bıçakcı", "c": "Roman", "s": "Gizem & Suç", "p": 180, "sec": 17249, "hms": "04:47:29", "y": 2024, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180125833_b.jpg"}, {"t": "Aklımın Aynalı Çarşısı", "a": "Devrim Yakut", "c": "Roman", "s": "Aşk & İlişkiler", "p": 190, "sec": 20491, "hms": "05:41:31", "y": 2022, "pub": "Küsurat Yayınları", "src": "Storytel", "img": "9789152158715_b.jpg"}, {"t": "Emine'nin Yanında Konuşulmayacak Şeyler", "a": "Deniz Poyraz", "c": "Öykü", "s": "Aşk Öyküleri", "p": 140, "sec": 15582, "hms": "04:19:42", "y": 2019, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180133647_b.jpg"}, {"t": "Çatıkatı Aşıkları", "a": "Şükran Yiğit", "c": "Roman", "s": "Aşk & İlişkiler", "p": 252, "sec": 25279, "hms": "07:01:19", "y": 2021, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180436458_b.jpg"}, {"t": "Olay Şöyle Oldu", "a": "Ayşen Şahin", "c": "Roman", "s": "Çağdaş Roman", "p": 248, "sec": 21759, "hms": "06:02:39", "y": 2020, "pub": "Karakarga Yayınları", "src": "Storytel", "img": "9789180123372_b.jpg"}, {"t": "Run Gülüzar Run", "a": "Ayşegül Kocabıçak", "c": "Roman", "s": "Aile Romanı", "p": 144, "sec": 10449, "hms": "02:54:09", "y": 2021, "pub": "Hep Kitap", "src": "Storytel", "img": "9789178599905_b.jpg"}, {"t": "Ferdi Ve Şurekası", "a": "Halid Ziya Uşaklıgil", "c": "Roman", "s": "Aile Romanı", "p": 198, "sec": 21432, "hms": "05:57:12", "y": 2021, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786259188645_b.jpg"}, {"t": "Kırmızı Pazartesi", "a": "Gabriel García Márquez", "c": "Roman", "s": "Gizem & Suç", "p": 120, "sec": 11348, "hms": "03:09:08", "y": 2019, "pub": "Can Yayınları", "src": "Storytel", "img": "9789750767784_b.jpg"}, {"t": "Zorba", "a": "Nikos Kazancakis", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 358, "sec": 40280, "hms": "11:11:20", "y": 2020, "pub": "Can Yayınları", "src": "Storytel", "img": "9789180128056_s.jpg"}, {"t": "Lüzumsuz Adam", "a": "Sait Faik Abasıyanık", "c": "Öykü", "s": "Çağdaş Öykü", "p": 96, "sec": 11008, "hms": "03:03:28", "y": 2025, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9789152186800_b.jpg"}, {"t": "Bu Hikaye Senden Uzun Osman", "a": "Aylin Balboa", "c": "Roman", "s": "Çağdaş Roman", "p": 129, "sec": 6236, "hms": "01:43:56", "y": 2026, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180614450_b.jpg"}, {"t": "Cahillik Hakkı-4", "a": "Volkan Sönmez", "c": "Kurgu Dışı", "s": "Genel Kurgu Dışı", "p": 36, "sec": 4049, "hms": "01:07:29", "y": 2026, "pub": "Kuartet Yayınları", "src": "Storytel", "img": "9786258555714_s.jpg"}, {"t": "Kusursuz Kadının Peşinde", "a": "Vamık D. Volkan", "c": "Psikoloji", "s": "Psikanaliz", "p": 292, "sec": 34001, "hms": "09:26:41", "y": 2025, "pub": "Okuyan Us Yayınları", "src": "Storytel", "img": "9786054054961_b.jpg"}, {"t": "Hatıran Yeter: Bir Ferdi Tayfur Biyografisi", "a": "Birol Öztürk", "c": "Biyografi & Anı", "s": "Sanat İnsanları", "p": 47, "sec": 5322, "hms": "01:28:42", "y": 2026, "pub": "BAM Kitap", "src": "Storytel", "img": "9786259484617_s.jpg"}, {"t": "Büyü Dükkanı", "a": "Yeşim Türköz", "c": "Roman", "s": "Fantastik", "p": 136, "sec": 10401, "hms": "02:53:21", "y": 2026, "pub": "Epsilon Yayınevi", "src": "Storytel", "img": "9786254143779_b.jpg"}, {"t": "İnciferaye", "a": "Bahadır Karasulu", "c": "Roman", "s": "Aşk & İlişkiler", "p": 88, "sec": 7992, "hms": "02:13:12", "y": 2023, "pub": "Edebiyatist Yayınevi", "src": "Storytel", "img": "9786258357646_b.jpg"}, {"t": "Yeşil Gece", "a": "Reşat Nuri Güntekin", "c": "Roman", "s": "Tarihî Roman", "p": 208, "sec": 30409, "hms": "08:26:49", "y": 2025, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751047496_b.jpg"}, {"t": "Fukaranın Ahı", "a": "Başar Başarır", "c": "Kurgu Dışı", "s": "Genel Kurgu Dışı", "p": 64, "sec": 7246, "hms": "02:00:46", "y": 2026, "pub": "İthaki Yayınları", "src": "Storytel", "img": "9789181333893_s.jpg"}, {"t": "Filler Sultanı İle Kırmızı Sakallı Topal Karınca", "a": "Yaşar Kemal", "c": "Roman", "s": "Tarihî Roman", "p": 208, "sec": 26014, "hms": "07:13:34", "y": 2026, "pub": "Yapı Kredi Yayınları", "src": "Storytel", "img": "9789180849807_b.jpg"}, {"t": "Sarı Sıcak", "a": "Yaşar Kemal", "c": "Öykü", "s": "Çağdaş Öykü", "p": 233, "sec": 27012, "hms": "07:30:12", "y": 2022, "pub": "Yapı Kredi Yayınları", "src": "Storytel", "img": "9789180849814_b.jpg"}, {"t": "Ortadirek", "a": "Yaşar Kemal", "c": "Roman", "s": "Taşra & Köy Romanı", "p": 371, "sec": 41762, "hms": "11:36:02", "y": 2026, "pub": "Yapı Kredi Yayınları", "src": "Storytel", "img": "9789181332285_s.jpg"}, {"t": "Anadolu Notları - Gençler İçin Kısaltılmış", "a": "Reşat Nuri Güntekin", "c": "Klasikler", "s": "Türk Klasikleri", "p": 94, "sec": 10519, "hms": "02:55:19", "y": 2026, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050663_s.jpg"}, {"t": "Alemdağ'da Var Bir Yılan", "a": "Sait Faik Abasıyanık", "c": "Öykü", "s": "Çağdaş Öykü", "p": 112, "sec": 12438, "hms": "03:27:18", "y": 2025, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9789152186749_b.jpg"}, {"t": "Çamaşır İpleri Ve Don Gömlek Hayaletleri", "a": "Sait Faik Abasıyanık", "c": "Öykü", "s": "Çağdaş Öykü", "p": 10, "sec": 392, "hms": "00:06:32", "y": 2025, "pub": "Kuartet Yayınları", "src": "Storytel", "img": "9786256097735_s.jpg"}, {"t": "Az Şekerli", "a": "Sait Faik Abasıyanık", "c": "Öykü", "s": "Çağdaş Öykü", "p": 112, "sec": 8378, "hms": "02:19:38", "y": 2019, "pub": "Türkiye İş Bankası Kültür Yayınları", "src": "Storytel", "img": "9789152186756_b.jpg"}, {"t": "Mahalle Kahvesi", "a": "Sait Faik Abasıyanık", "c": "Öykü", "s": "Çağdaş Öykü", "p": 120, "sec": 12377, "hms": "03:26:17", "y": 2025, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9789152186817_b.jpg"}, {"t": "Kumpanya", "a": "Sait Faik Abasıyanık", "c": "Öykü", "s": "Çağdaş Öykü", "p": 120, "sec": 12779, "hms": "03:32:59", "y": 2025, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9789152186794_b.jpg"}, {"t": "Kayıp Aranıyor", "a": "Sait Faik Abasıyanık", "c": "Roman", "s": "Gizem & Suç", "p": 104, "sec": 10257, "hms": "02:50:57", "y": 2025, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9789152186787_b.jpg"}, {"t": "Son Kuşlar", "a": "Sait Faik Abasıyanık", "c": "Öykü", "s": "Çağdaş Öykü", "p": 112, "sec": 12793, "hms": "03:33:13", "y": 2025, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9789152186879_b.jpg"}, {"t": "Kırılma Noktası: Proje HR Peninsula", "a": "Mert Özgün", "c": "Roman", "s": "Göç & Sürgün", "p": 264, "sec": 20848, "hms": "05:47:28", "y": 2025, "pub": "Destek Yayınları", "src": "Storytel", "img": "9786255799210_b.jpg"}, {"t": "Ben Tek Siz Hepiniz", "a": "Hakan Bıçakcı", "c": "Roman", "s": "Aşk & İlişkiler", "p": 162, "sec": 14549, "hms": "04:02:29", "y": 2014, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789179899158_b.jpg"}, {"t": "Hikayede Büyük Boşluklar Var", "a": "Hakan Bıçakcı", "c": "Roman", "s": "Çağdaş Roman", "p": 179, "sec": 14852, "hms": "04:07:32", "y": 2020, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180125864_b.jpg"}, {"t": "Aslı Gibidir", "a": "Murat Özyaşar", "c": "Roman", "s": "Toplumsal Roman", "p": 116, "sec": 7328, "hms": "02:02:08", "y": 2025, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786050966350_b.jpg"}, {"t": "Duman", "a": "Bülent Göksal", "c": "Roman", "s": "Çağdaş Roman", "p": 144, "sec": 11651, "hms": "03:14:11", "y": 2022, "pub": "Edebiyatist Yayınevi", "src": "Storytel", "img": "9789152155899_b.jpg"}, {"t": "Cahillik Hakkı-3", "a": "Volkan Sönmez", "c": "Kurgu Dışı", "s": "Genel Kurgu Dışı", "p": 35, "sec": 3982, "hms": "01:06:22", "y": 2026, "pub": "Kuartet Yayınları", "src": "Storytel", "img": "9786259364988_s.jpg"}, {"t": "Efendi Uyanıyor", "a": "H.G. Wells", "c": "Roman", "s": "Bilim Kurgu", "p": 237, "sec": 26630, "hms": "07:23:50", "y": 2020, "pub": "Maya Kitap", "src": "Storytel", "img": "9789179097110_s.jpg"}, {"t": "Kahve Soğumadan Önce Kafeden Hikayeler", "a": "Toshikazu Kawaguchi", "c": "Roman", "s": "Fantastik", "p": 184, "sec": 17871, "hms": "04:57:51", "y": 2023, "pub": "Epsilon Yayınevi", "src": "Storytel", "img": "9786254143458_b.jpg"}, {"t": "Hayat Yollarında", "a": "Panait Istrati", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 94, "sec": 10546, "hms": "02:55:46", "y": 2020, "pub": "Varlık Yayınları", "src": "Storytel", "img": "9789179096113_s.jpg"}, {"t": "Tarihi Yargılıyorum", "a": "Gündüz Vassaf", "c": "Kurgu Dışı", "s": "Tarih", "p": 160, "sec": 15848, "hms": "04:24:08", "y": 2020, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789181287660_b.jpg"}, {"t": "Akhilleus'un Şarkısı", "a": "Madeline Miller", "c": "Roman", "s": "Fantastik", "p": 376, "sec": 42500, "hms": "11:48:20", "y": 2022, "pub": "İthaki Yayınları", "src": "Storytel", "img": "9786257650939_b.jpg"}, {"t": "Ben, Kirke", "a": "Madeline Miller", "c": "Roman", "s": "Fantastik", "p": 408, "sec": 48360, "hms": "13:26:00", "y": 2021, "pub": "İthaki Yayınları", "src": "Storytel", "img": "9786257737203_b.jpg"}, {"t": "Kırık Hayatlar", "a": "Halid Ziya Uşaklıgil", "c": "Roman", "s": "Aşk & İlişkiler", "p": 352, "sec": 42935, "hms": "11:55:35", "y": 2021, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786259188621_b.jpg"}, {"t": "Hollanda Evi", "a": "Ann Patchett", "c": "Roman", "s": "Aşk & İlişkiler", "p": 344, "sec": 36522, "hms": "10:08:42", "y": 2026, "pub": "The Kitap", "src": "Storytel", "img": "9786256611924_b.jpg"}, {"t": "Sir Arthur Conan Doyle'un Gizli Kalmış Hikayeleri", "a": "Arthur Conan Doyle", "c": "Öykü", "s": "Çağdaş Öykü", "p": 90, "sec": 10150, "hms": "02:49:10", "y": 2024, "pub": "Kuartet Yayınları", "src": "Storytel", "img": "9786256097483_s.jpg"}, {"t": "Henüz On Yedi Yaşında", "a": "Ahmet Mithat Efendi", "c": "Roman", "s": "Çağdaş Roman", "p": 264, "sec": 32567, "hms": "09:02:47", "y": 2023, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786259030296_b.jpg"}, {"t": "Kilimanjaro'nun Karları", "a": "Ernest Hemingway", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 196, "sec": 19771, "hms": "05:29:31", "y": 2018, "pub": "Bilgi Yayınevi", "src": "Storytel", "img": "9786255578846_b.jpg"}, {"t": "Yalan Satıcısı", "a": "Attila Şenkon", "c": "Roman", "s": "Aşk & İlişkiler", "p": 119, "sec": 10570, "hms": "02:56:10", "y": 2020, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180133616_b.jpg"}, {"t": "Gönül Bir Değirmendir Sevda Öğütür", "a": "Hüseyin Rahmi Gürpınar", "c": "Roman", "s": "Mizahî Roman", "p": 248, "sec": 25291, "hms": "07:01:31", "y": 2020, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786258672947_b.jpg"}, {"t": "Kahve Soğumadan Önce", "a": "Toshikazu Kawaguchi", "c": "Roman", "s": "Çağdaş Roman", "p": 200, "sec": 20525, "hms": "05:42:05", "y": 2021, "pub": "Epsilon Yayınevi", "src": "Storytel", "img": "9786051738956_b.jpg"}, {"t": "Makber", "a": "Cem Mumcu", "c": "Roman", "s": "Aşk & İlişkiler", "p": 120, "sec": 7148, "hms": "01:59:08", "y": 2004, "pub": "Okuyan Us Yayınları", "src": "Storytel", "img": "9786052231333_b.jpg"}, {"t": "İnsan Nedir?", "a": "Mark Twain", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 112, "sec": 11201, "hms": "03:06:41", "y": 2023, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9789178654093_b.jpg"}, {"t": "Barut", "a": "Mine G. Kırıkkanat", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 274, "sec": 30828, "hms": "08:33:48", "y": 2026, "pub": "Kırmızı Kedi Yayınevi", "src": "Storytel", "img": "9789181283556_s.jpg"}, {"t": "Mihrap", "a": "Sinem Sal", "c": "Roman", "s": "Toplumsal Roman", "p": 216, "sec": 20679, "hms": "05:44:39", "y": 2024, "pub": "Karakarga Yayınları", "src": "Storytel", "img": "9789180909983_b.jpg"}, {"t": "İki Hödüğün Seyahati", "a": "Hüseyin Rahmi Gürpınar", "c": "Roman", "s": "Çağdaş Roman", "p": 80, "sec": 7661, "hms": "02:07:41", "y": 2021, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786257888561_b.jpg"}, {"t": "Ara Sıra Ve Daima", "a": "Sevin Okyay", "c": "Kurgu Dışı", "s": "Edebiyat & Deneme", "p": 216, "sec": 24326, "hms": "06:45:26", "y": 2026, "pub": "ON8 Kitap", "src": "Storytel", "img": "9786057394705_s.jpg"}, {"t": "Cadı", "a": "Hüseyin Rahmi Gürpınar", "c": "Roman", "s": "Gizem & Suç", "p": 224, "sec": 21527, "hms": "05:58:47", "y": 2024, "pub": "Dorlion Yayınları", "src": "Storytel", "img": "9786258672909_b.jpg"}, {"t": "Boşanmış Bir Çift Ve Ben", "a": "Burcu Dinçer, Volkan Sönmez", "c": "Roman", "s": "Çağdaş Roman", "p": 64, "sec": 7252, "hms": "02:00:52", "y": 2026, "pub": "Kuartet Yayınları", "src": "Storytel", "img": "9786258555318_s.jpg"}, {"t": "Onuncu Köy", "a": "Fakir Baykurt", "c": "Roman", "s": "Taşra & Köy Romanı", "p": 343, "sec": 37925, "hms": "10:32:05", "y": 2026, "pub": "Literatür Yayınları", "src": "Storytel", "img": "9789179313111_b.jpg"}, {"t": "Eksik Hayatlar Koleksiyonu", "a": "İlkyaz Ariz", "c": "Öykü", "s": "Çağdaş Öykü", "p": 43, "sec": 4809, "hms": "01:20:09", "y": 2026, "pub": "Kuartet Yayınları", "src": "Storytel", "img": "9786258555370_s.jpg"}, {"t": "Çalıkuşu", "a": "Reşat Nuri Güntekin", "c": "Klasikler", "s": "Türk Klasikleri", "p": 384, "sec": 52761, "hms": "14:39:21", "y": 2000, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050199_b.jpg"}, {"t": "Minta", "a": "Solmaz Kamuran", "c": "Roman", "s": "Tarihî Roman", "p": 313, "sec": 35233, "hms": "09:47:13", "y": 2026, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050137_s.jpg"}, {"t": "Piyano Akortçusu", "a": "Daniel Mason", "c": "Roman", "s": "Gizem & Suç", "p": 393, "sec": 47435, "hms": "13:10:35", "y": 2025, "pub": "Holden Kitap", "src": "Storytel", "img": "9789181282429_b.jpg"}, {"t": "Aylin: Gerçek Terapi Notlarıyla", "a": "Altun Bilgin Çeliktürk", "c": "Roman", "s": "Psikolojik Roman", "p": 217, "sec": 24368, "hms": "06:46:08", "y": 2026, "pub": "BAM Kitap", "src": "Storytel", "img": "9786259861876_s.jpg"}, {"t": "Yeni Soyadının Hikayesi", "a": "Elena Ferrante", "c": "Roman", "s": "Aşk & İlişkiler", "p": 519, "sec": 53611, "hms": "14:53:31", "y": 2026, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789181280869_b.jpg"}, {"t": "Benim Olağanüstü Akıllı Arkadaşım", "a": "Elena Ferrante", "c": "Roman", "s": "Aşk & İlişkiler", "p": 360, "sec": 37188, "hms": "10:19:48", "y": 2025, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789181280852_b.jpg"}, {"t": "Ölmeden Önce Yaşadığın Hayat- Pişmanlıkların Anatomisi", "a": "Bpm Team", "c": "Kurgu Dışı", "s": "Genel Kurgu Dışı", "p": 58, "sec": 6469, "hms": "01:47:49", "y": 2026, "pub": "BPM Yayınevi", "src": "Storytel", "img": "9786259031538_s.jpg"}, {"t": "Bozoğlan'ın Hikayeleri", "a": "Tufan Gündüz", "c": "Roman", "s": "Toplumsal Roman", "p": 184, "sec": 17770, "hms": "04:56:10", "y": 2023, "pub": "Yeditepe Yayınevi", "src": "Storytel", "img": "9786258396904_b.jpg"}, {"t": "Benim Gözümden Dünya", "a": "Albert Einstein", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 115, "sec": 9611, "hms": "02:40:11", "y": 2020, "pub": "Alfa Yayınları", "src": "Storytel", "img": "9786259030241_b.jpg"}, {"t": "Algernon’a Çiçekler", "a": "Daniel Keyes", "c": "Roman", "s": "Bilim Kurgu", "p": 36, "sec": 4071, "hms": "01:07:51", "y": 2026, "pub": "Storytel", "src": "Storytel", "img": "0402025458420_s.jpg"}, {"t": "Ayna Çarpması", "a": "Murat Özyaşar", "c": "Öykü", "s": "Çağdaş Öykü", "p": 100, "sec": 8800, "hms": "02:26:40", "y": 2016, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786050974379_b.jpg"}, {"t": "Metin Kurt - Devrim Atağında Yalnız Bir Futbolcu", "a": "Kenan Başaran", "c": "Biyografi & Anı", "s": "Siyaset & Devrimciler", "p": 146, "sec": 16407, "hms": "04:33:27", "y": 2022, "pub": "Destek Yayınları", "src": "Storytel", "img": "9789180555654_s.jpg"}, {"t": "Şarkı Hikayeleri", "a": "Yavuz Hakan Tok", "c": "Kurgu Dışı", "s": "Sanat", "p": 240, "sec": 32174, "hms": "08:56:14", "y": 2025, "pub": "Masa Kitap", "src": "Storytel", "img": "9789181280005_b.jpg"}, {"t": "Sığınmacı", "a": "Stefan Zweig", "c": "Roman", "s": "Savaş Romanı", "p": 58, "sec": 6570, "hms": "01:49:30", "y": 2026, "pub": "Ran Kitap", "src": "Storytel", "img": "9786258672695_s.jpg"}, {"t": "Seri Katiller: Tarihin En Korkunç Suçluları", "a": "Fikret Topallı", "c": "Kurgu Dışı", "s": "Tarih", "p": 352, "sec": 40806, "hms": "11:20:06", "y": 2025, "pub": "İthaki Yayınları", "src": "Storytel", "img": "9789181282573_b.jpg"}, {"t": "İki Yeşil Su Samuru", "a": "Buket Uzuner", "c": "Roman", "s": "Çağdaş Roman", "p": 300, "sec": 37115, "hms": "10:18:35", "y": 2025, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789178591923_b.jpg"}, {"t": "Tavhane Çocukları", "a": "Adnan Gerger", "c": "Roman", "s": "Gizem & Suç", "p": 168, "sec": 18250, "hms": "05:04:10", "y": 2022, "pub": "İthaki Yayınları", "src": "Storytel", "img": "9789180627344_b.jpg"}, {"t": "Leporella", "a": "Stefan Zweig", "c": "Roman", "s": "Çağdaş Roman", "p": 88, "sec": 4053, "hms": "01:07:33", "y": 2019, "pub": "Puslu Yayıncılık", "src": "Storytel", "img": "9786258672671_b.jpg"}, {"t": "Yarım Kalanlar", "a": "Murat Eken", "c": "Öykü", "s": "Çağdaş Öykü", "p": 73, "sec": 8249, "hms": "02:17:29", "y": 2026, "pub": "Storytel Original", "src": "Storytel", "img": "9786250059104_s.jpg"}, {"t": "Gonca", "a": "Altun Bilgin Çeliktürk", "c": "Öykü", "s": "Çağdaş Öykü", "p": 10, "sec": 777, "hms": "00:12:57", "y": 2026, "pub": "BAM Kitap", "src": "Storytel", "img": "9786259918921_s.jpg"}, {"t": "Saklı Zaman Bahçeleri", "a": "Bige Güven Kızılay", "c": "Roman", "s": "Gizem & Suç", "p": 376, "sec": 34345, "hms": "09:32:25", "y": 2026, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050120_b.jpg"}, {"t": "İnci Kolye", "a": "Serra Menekay", "c": "Roman", "s": "Tarihî Roman", "p": 280, "sec": 31939, "hms": "08:52:19", "y": 2025, "pub": "Galeati Yayıncılık", "src": "Storytel", "img": "9786256876293_b.jpg"}, {"t": "İğne Oyası: Bir 12 Eylül Romanı", "a": "Serra Menekay", "c": "Roman", "s": "Tarihî Roman", "p": 288, "sec": 31987, "hms": "08:53:07", "y": 2023, "pub": "Galeati Yayıncılık", "src": "Storytel", "img": "9786058120884_b.jpg"}, {"t": "Kökler Ve Kanatlar", "a": "Ece Karaağaç", "c": "Roman", "s": "Tarihî Roman", "p": 200, "sec": 19148, "hms": "05:19:08", "y": 2022, "pub": "Holden Kitap", "src": "Storytel", "img": "9789180617352_b.jpg"}, {"t": "Kıpırdamıyoruz", "a": "İsmail Güzelsoy", "c": "Roman", "s": "Fantastik", "p": 328, "sec": 36026, "hms": "10:00:26", "y": 2020, "pub": "Doğan Kitap", "src": "Storytel", "img": "9789180561532_b.jpg"}, {"t": "Saf - Suya Anlat", "a": "İsmail Güzelsoy", "c": "Roman", "s": "Aşk & İlişkiler", "p": 315, "sec": 35456, "hms": "09:50:56", "y": 2025, "pub": "İthaki Yayınları", "src": "Storytel", "img": "9789181280159_s.jpg"}, {"t": "Mizah Olmasaydı", "a": "Mete Temel", "c": "Biyografi & Anı", "s": "Siyaset & Devrimciler", "p": 216, "sec": 22575, "hms": "06:16:15", "y": 2026, "pub": "Masa Kitap", "src": "Storytel", "img": "9789181286427_b.jpg"}, {"t": "Gemide Yer Yok", "a": "Ömer F. Oyal", "c": "Roman", "s": "Gizem & Suç", "p": 208, "sec": 31129, "hms": "08:38:49", "y": 2019, "pub": "Yapı Kredi Yayınları", "src": "Storytel", "img": "9789181283358_b.jpg"}, {"t": "Garip Bir Yer", "a": "Gürgen Öz", "c": "Roman", "s": "Aşk & İlişkiler", "p": 168, "sec": 18432, "hms": "05:07:12", "y": 2024, "pub": "Masa Kitap", "src": "Storytel", "img": "9789180858984_b.jpg"}, {"t": "Telefon Melefon Yok", "a": "Şermin Yaşar", "c": "Çocuk & Gençlik", "s": "Çocuk & Gençlik", "p": 128, "sec": 7509, "hms": "02:05:09", "y": 2026, "pub": "Kronik Kitap", "src": "Storytel", "img": "9789181286335_b.jpg"}, {"t": "Ulu Ağaç", "a": "Susanna Tamaro", "c": "Roman", "s": "Çeviri Roman", "p": 120, "sec": 7642, "hms": "02:07:22", "y": 2011, "pub": "Pegasus Çocuk Yayınları", "src": "Storytel", "img": "9789180563888_b.jpg"}, {"t": "Ayazma Kahvesi Aşıkları", "a": "Faruk Duman", "c": "Roman", "s": "Aşk & İlişkiler", "p": 192, "sec": 6984, "hms": "01:56:24", "y": 2024, "pub": "Alakarga Sanat Yayınları", "src": "Storytel", "img": "9789180905206_b.jpg"}, {"t": "Yetim", "a": "Hatice Meryem", "c": "Roman", "s": "Gizem & Suç", "p": 154, "sec": 10336, "hms": "02:52:16", "y": 2019, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789152125212_b.jpg"}, {"t": "Kirpiklerimin Gölgesi", "a": "Şebnem İşigüzel", "c": "Roman", "s": "Tarihî Roman", "p": 157, "sec": 16189, "hms": "04:29:49", "y": 2024, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180448284_b.jpg"}, {"t": "Biblos’ta Bir Sedir Ağacı", "a": "Güldem Şahan", "c": "Roman", "s": "Savaş Romanı", "p": 216, "sec": 20562, "hms": "05:42:42", "y": 2021, "pub": "Eksik Parça Yayınları", "src": "Storytel", "img": "9789180844307_b.jpg"}, {"t": "Neydik N'Olduk Ailesi", "a": "Neslihan Acu", "c": "Kurgu Dışı", "s": "Edebiyat & Deneme", "p": 284, "sec": 21060, "hms": "05:51:00", "y": 2019, "pub": "Günışığı Kitaplığı", "src": "Storytel", "img": "9786256915176_b.jpg"}, {"t": "Benjamin Button'ın Tuhaf Hikayesi", "a": "F. Scott Fitzgerald", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 64, "sec": 3836, "hms": "01:03:56", "y": 2020, "pub": "İz Yayıncılık", "src": "Storytel", "img": "9789180563994_b.jpg"}, {"t": "Renkli Çekmeceli Şifonyer", "a": "Olivia Ruiz", "c": "Roman", "s": "Gizem & Suç", "p": 158, "sec": 13693, "hms": "03:48:13", "y": 2021, "pub": "Yan Pasaj", "src": "Storytel", "img": "9789180617147_b.jpg"}, {"t": "Bize İki Çay Söyle", "a": "Elif Key", "c": "Roman", "s": "Psikolojik Roman", "p": 159, "sec": 11191, "hms": "03:06:31", "y": 2015, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180133654_b.jpg"}, {"t": "Sufle", "a": "Aslı E. Perker", "c": "Roman", "s": "Çağdaş Roman", "p": 312, "sec": 39190, "hms": "10:53:10", "y": 2022, "pub": "Epsilon Yayınevi", "src": "Storytel", "img": "9786052231494_b.jpg"}, {"t": "Her Dağın Gölgesi Deniz'e Düşer", "a": "Evrim Alataş", "c": "Roman", "s": "Tarihî Roman", "p": 261, "sec": 30932, "hms": "08:35:32", "y": 2020, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789152147368_b.jpg"}, {"t": "Zine", "a": "Yaşar Seyman", "c": "Roman", "s": "Fantastik", "p": 240, "sec": 23047, "hms": "06:24:07", "y": 2020, "pub": "Bilgi Yayınevi", "src": "Storytel", "img": "9786257441469_b.jpg"}, {"t": "Kahraman Ve Cellat", "a": "Şeniz Baş", "c": "Roman", "s": "Aile Romanı", "p": 184, "sec": 16013, "hms": "04:26:53", "y": 2021, "pub": "İthaki Yayınları", "src": "Storytel", "img": "9789180627269_b.jpg"}, {"t": "Hoşt", "a": "Burak İhsan", "c": "Roman", "s": "Çağdaş Roman", "p": 136, "sec": 12700, "hms": "03:31:40", "y": 2021, "pub": "Eksik Parça Yayınları", "src": "Storytel", "img": "9789152169193_b.jpg"}, {"t": "Baba İzi", "a": "Necati Öziri", "c": "Roman", "s": "Toplumsal Roman", "p": 240, "sec": 25901, "hms": "07:11:41", "y": 2025, "pub": "Holden Kitap", "src": "Storytel", "img": "9789181282436_b.jpg"}, {"t": "Milföy Ve Arkadaşları", "a": "Feride Çiçekoğlu", "c": "Roman", "s": "Psikolojik Roman", "p": 128, "sec": 11723, "hms": "03:15:23", "y": 2024, "pub": "Can Yayınları", "src": "Storytel", "img": "9789181281903_b.jpg"}, {"t": "Der Flamingo", "a": "Elif Durdu", "c": "Roman", "s": "Mizahî Roman", "p": 264, "sec": 29523, "hms": "08:12:03", "y": 2020, "pub": "Ortaoyuncular Yayınları", "src": "Storytel", "img": "9789152153598_b.jpg"}, {"t": "Kesekli Tarla", "a": "Figen Şakacı", "c": "Öykü", "s": "Mizahî Öykü", "p": 163, "sec": 16217, "hms": "04:30:17", "y": 2020, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180436397_b.jpg"}, {"t": "Kırk Yama", "a": "Bige Güven Kızılay", "c": "Roman", "s": "Aşk & İlişkiler", "p": 368, "sec": 38032, "hms": "10:33:52", "y": 2025, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751050106_b.jpg"}, {"t": "Tercih", "a": "Ceren Ceran", "c": "Roman", "s": "Çağdaş Roman", "p": 256, "sec": 32658, "hms": "09:04:18", "y": 2025, "pub": "Masa Kitap", "src": "Storytel", "img": "9789181280593_b.jpg"}, {"t": "Ben, Babam Ve Diğerleri", "a": "Göktuğ Canbaba", "c": "Roman", "s": "Gizem & Suç", "p": 174, "sec": 19562, "hms": "05:26:02", "y": 2020, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786050974829_s.jpg"}, {"t": "Rüya Günlüğü", "a": "Hakan Bıçakcı", "c": "Roman", "s": "Aşk & İlişkiler", "p": 150, "sec": 14258, "hms": "03:57:38", "y": 2003, "pub": "Oğlak Yayınları", "src": "Storytel", "img": "9789180125888_b.jpg"}, {"t": "Flamingolar Pembedir", "a": "Aslı E. Perker", "c": "Roman", "s": "Çağdaş Roman", "p": 238, "sec": 25252, "hms": "07:00:52", "y": 2019, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789180909785_b.jpg"}, {"t": "Tanrıçanın Serzenişi", "a": "Burçak Gönül", "c": "Öykü", "s": "Çağdaş Öykü", "p": 200, "sec": 22153, "hms": "06:09:13", "y": 2025, "pub": "Remzi Kitabevi", "src": "Storytel", "img": "9789181281163_b.jpg"}, {"t": "Kan Damlası", "a": "Mehmet Rauf", "c": "Roman", "s": "Gizem & Suç", "p": 84, "sec": 8870, "hms": "02:27:50", "y": 2018, "pub": "Dorlion Yayınları", "src": "Storytel", "img": "9786258672251_b.jpg"}, {"t": "Efsuncu Baba", "a": "Hüseyin Rahmi Gürpınar", "c": "Roman", "s": "Fantastik", "p": 96, "sec": 8830, "hms": "02:27:10", "y": 2021, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786258672237_b.jpg"}, {"t": "Bir Muhtıranın Son Yaprakları", "a": "Halid Ziya Uşaklıgil", "c": "Roman", "s": "Psikolojik Roman", "p": 56, "sec": 4464, "hms": "01:14:24", "y": 2021, "pub": "Can Yayınları", "src": "Storytel", "img": "9786258672213_b.jpg"}, {"t": "Kardeşinin Ölümsüz Gözleri", "a": "Stefan Zweig", "c": "Roman", "s": "Aile Romanı", "p": 80, "sec": 5873, "hms": "01:37:53", "y": 2020, "pub": "İlgi Kültür Sanat Yayınları", "src": "Storytel", "img": "9786257353229_b.jpg"}, {"t": "Emanet", "a": "Bige Güven Kızılay", "c": "Roman", "s": "Gizem & Suç", "p": 512, "sec": 58615, "hms": "16:16:55", "y": 2026, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751049438_b.jpg"}, {"t": "Gulyabani", "a": "Hüseyin Rahmi Gürpınar", "c": "Roman", "s": "Mizahî Roman", "p": 176, "sec": 16696, "hms": "04:38:16", "y": 2022, "pub": "İskele Yayıncılık", "src": "Storytel", "img": "9786256059382_b.jpg"}, {"t": "Elveda", "a": "Fars Meyus", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 200, "sec": 12690, "hms": "03:31:30", "y": 2025, "pub": "Destek Yayınları", "src": "Storytel", "img": "9789181281088_b.jpg"}, {"t": "Çiçeklenmeler", "a": "Melisa Kesmez", "c": "Roman", "s": "Aşk & İlişkiler", "p": 113, "sec": 14012, "hms": "03:53:32", "y": 2025, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789750539640_b.jpg"}, {"t": "Beyaz Diş", "a": "Jack London", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 224, "sec": 27633, "hms": "07:40:33", "y": 2020, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786256097957_b.jpg"}, {"t": "Benimle Beraber", "a": "Ezgi Karaşin", "c": "Roman", "s": "Çağdaş Roman", "p": 236, "sec": 25741, "hms": "07:09:01", "y": 2024, "pub": "Masa Kitap", "src": "Storytel", "img": "9789180859776_b.jpg"}, {"t": "Güzel Filmler Çabuk Biter", "a": "Volkan Sönmez", "c": "Roman", "s": "Aşk & İlişkiler", "p": 152, "sec": 11383, "hms": "03:09:43", "y": 2026, "pub": "Kuartet Yayınları", "src": "Storytel", "img": "9786258555042_b.jpg"}, {"t": "Binboğalar Efsanesi", "a": "Yaşar Kemal", "c": "Roman", "s": "Tarihî Roman", "p": 281, "sec": 39306, "hms": "10:55:06", "y": 2020, "pub": "Yapı Kredi Yayınları", "src": "Storytel", "img": "9789180849821_b.jpg"}, {"t": "Ben Buradayım", "a": "Ezgi Karaşin", "c": "Roman", "s": "Toplumsal Roman", "p": 232, "sec": 30341, "hms": "08:25:41", "y": 2025, "pub": "Masa Kitap", "src": "Storytel", "img": "9789181280609_b.jpg"}, {"t": "Dorian Gray’in Portresi [Sansürsüz Ve Tam Metin]", "a": "Oscar Wilde", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 296, "sec": 33337, "hms": "09:15:37", "y": 2025, "pub": "Akademim Yayınları", "src": "Storytel", "img": "9786259411156_s.jpg"}, {"t": "Notos Dosyaları 03 - Ölmeden Önce Okunması Zorunlu 40 Kitap", "a": "Notos", "c": "Kurgu Dışı", "s": "Genel Kurgu Dışı", "p": 11, "sec": 1217, "hms": "00:20:17", "y": 2019, "pub": "Notos Kitap", "src": "Storytel", "img": "9789178476732_s.jpg"}, {"t": "Onu Sevdiğim Zamanlar", "a": "Kemal Varol", "c": "Roman", "s": "Aşk & İlişkiler", "p": 304, "sec": 36071, "hms": "10:01:11", "y": 2025, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786255683908_b.jpg"}, {"t": "Jar", "a": "Kemal Varol", "c": "Roman", "s": "Taşra & Köy Romanı", "p": 280, "sec": 34678, "hms": "09:37:58", "y": 2021, "pub": "Everest Yayınları", "src": "Storytel", "img": "9789152121849_b.jpg"}, {"t": "Rüyaya Benzer", "a": "Defne Suman", "c": "Roman", "s": "Gizem & Suç", "p": 304, "sec": 31095, "hms": "08:38:15", "y": 2025, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786255683915_b.jpg"}, {"t": "Londra'nın Son Kitapçısı", "a": "Madeline Martin", "c": "Roman", "s": "Tarihî Roman", "p": 296, "sec": 35248, "hms": "09:47:28", "y": 2024, "pub": "Yan Pasaj", "src": "Storytel", "img": "9789180907613_b.jpg"}, {"t": "Hamnet", "a": "Maggie O'Farrell", "c": "Roman", "s": "Tarihî Roman", "p": 304, "sec": 38678, "hms": "10:44:38", "y": 2022, "pub": "Domingo Yayınevi", "src": "Storytel", "img": "9786051983738_b.jpg"}, {"t": "Sahiden Hikaye", "a": "Kemal Varol", "c": "Roman", "s": "Mizahî Roman", "p": 168, "sec": 15276, "hms": "04:14:36", "y": 2026, "pub": "Doğan Kitap", "src": "Storytel", "img": "9789152121863_b.jpg"}, {"t": "Katil Kim", "a": "Stefan Zweig", "c": "Roman", "s": "Gizem & Suç", "p": 43, "sec": 4867, "hms": "01:21:07", "y": 2020, "pub": "Ran Kitap", "src": "Storytel", "img": "9786050651324_s.jpg"}, {"t": "Yandığın Ateş Yoluna Işık Olur", "a": "Sedef Kabaş", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 369, "sec": 41478, "hms": "11:31:18", "y": 2025, "pub": "Destek Yayınları", "src": "Storytel", "img": "9789181280920_s.jpg"}, {"t": "Unutma Bahçesi", "a": "Latife Tekin", "c": "Roman", "s": "Taşra & Köy Romanı", "p": 280, "sec": 26202, "hms": "07:16:42", "y": 2019, "pub": "Can Yayınları", "src": "Storytel", "img": "9789180128124_b.jpg"}, {"t": "Nasıl Ölünür", "a": "Emile Zola", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 48, "sec": 4852, "hms": "01:20:52", "y": 2020, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786258672190_b.jpg"}, {"t": "Çit", "a": "Ayşenur Yazıcı", "c": "Roman", "s": "Gizem & Suç", "p": 240, "sec": 21667, "hms": "06:01:07", "y": 2020, "pub": "Destek Yayınları", "src": "Storytel", "img": "9789152149812_b.jpg"}, {"t": "Günde Bir Doz Kedi: Kedilerle İnsanların İlişkisi, Hiç Bu Kadar Çarpıcı Ve Masalsı Dile Getirilmemişti.", "a": "Syou Ishida", "c": "Roman", "s": "Çeviri Roman", "p": 186, "sec": 20910, "hms": "05:48:30", "y": 2026, "pub": "Athica Yayınları", "src": "Storytel", "img": "9786256187719_s.jpg"}, {"t": "Yara", "a": "Özlen Alpaslan", "c": "Roman", "s": "Psikolojik Roman", "p": 280, "sec": 27922, "hms": "07:45:22", "y": 2025, "pub": "Karakarga Yayınları", "src": "Storytel", "img": "9789181280401_b.jpg"}, {"t": "Aşk Kâfiri", "a": "Şilan Avcı", "c": "Roman", "s": "Aşk & İlişkiler", "p": 107, "sec": 12023, "hms": "03:20:23", "y": 2026, "pub": "Kuartet Yayınları", "src": "Storytel", "img": "9786258555059_s.jpg"}, {"t": "Markiz'deki Kadın", "a": "Ayşe Övür", "c": "Roman", "s": "Tarihî Roman", "p": 272, "sec": 30238, "hms": "08:23:58", "y": 2025, "pub": "Remzi Kitabevi", "src": "Storytel", "img": "9789181280487_b.jpg"}, {"t": "Kimsenin Ölmediği Bir Cinayet Öyküsü", "a": "Ali İpek", "c": "Roman", "s": "Gizem & Suç", "p": 125, "sec": 13728, "hms": "03:48:48", "y": 2023, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180908733_b.jpg"}, {"t": "Mariana Çukuru", "a": "Jasmin Schreiber", "c": "Roman", "s": "Çeviri Roman", "p": 240, "sec": 23455, "hms": "06:30:55", "y": 2024, "pub": "Yan Pasaj", "src": "Storytel", "img": "9789180859981_b.jpg"}, {"t": "Mira’nın Kırmızı Defteri", "a": "Çağla Ural", "c": "Roman", "s": "Gizem & Suç", "p": 456, "sec": 50396, "hms": "13:59:56", "y": 2025, "pub": "Destek Yayınları", "src": "Storytel", "img": "9789181280364_b.jpg"}, {"t": "Şimdi Dönecek Dünya", "a": "Burçe Bahadır", "c": "Öykü", "s": "Aşk Öyküleri", "p": 120, "sec": 12743, "hms": "03:32:23", "y": 2024, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789181280319_b.jpg"}, {"t": "Acımak", "a": "Reşat Nuri Güntekin", "c": "Klasikler", "s": "Türk Klasikleri", "p": 120, "sec": 13583, "hms": "03:46:23", "y": 2019, "pub": "İnkılap Kitabevi", "src": "Storytel", "img": "9789751049711_b.jpg"}, {"t": "Aldatılmış Kadın", "a": "Thomas Mann", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 109, "sec": 10544, "hms": "02:55:44", "y": 2000, "pub": "Cem Yayınevi", "src": "Storytel", "img": "9786256059931_b.jpg"}, {"t": "Venedik'te Ölüm", "a": "Thomas Mann", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 104, "sec": 9742, "hms": "02:42:22", "y": 2022, "pub": "Can Yayınları", "src": "Storytel", "img": "9786256059917_b.jpg"}, {"t": "Allahaısmarladık; Çanakkale Savaşında Bir Şehidin Günlüğü", "a": "İbrahim Naci", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 320, "sec": 6866, "hms": "01:54:26", "y": 2013, "pub": "Yeditepe Yayınevi", "src": "Storytel", "img": "9786055200138_b.jpg"}, {"t": "Çevengur", "a": "Andrei Platonov", "c": "Roman", "s": "Toplumsal Roman", "p": 416, "sec": 60070, "hms": "16:41:10", "y": 2017, "pub": "Metis Yayınları", "src": "Storytel", "img": "9789180555807_b.jpg"}, {"t": "Tehlikeli Oyunlar", "a": "Oğuz Atay", "c": "Roman", "s": "Çağdaş Roman", "p": 490, "sec": 55088, "hms": "15:18:08", "y": 2021, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789750528347_s.jpg"}, {"t": "Huzursuzluğun Kitabı", "a": "Fernando Pessoa", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 544, "sec": 64824, "hms": "18:00:24", "y": 2025, "pub": "Kırmızı Kedi Yayınevi", "src": "Storytel", "img": "9789180431347_b.jpg"}, {"t": "Zamir", "a": "Hakan Günday", "c": "Roman", "s": "Toplumsal Roman", "p": 368, "sec": 38683, "hms": "10:44:43", "y": 2021, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786258036800_b.jpg"}, {"t": "Mavi Karanlık", "a": "Vedat Türkali", "c": "Roman", "s": "Toplumsal Roman", "p": 448, "sec": 55624, "hms": "15:27:04", "y": 2021, "pub": "Ayrıntı Yayınları", "src": "Storytel", "img": "9789179312107_b.jpg"}, {"t": "Bir Yazarın Güncesi", "a": "Virginia Woolf", "c": "Biyografi & Anı", "s": "Edebiyatçı Yaşamları", "p": 542, "sec": 61006, "hms": "16:56:46", "y": 2021, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789152147238_s.jpg"}, {"t": "Düz Dünyacılar", "a": "Sezgin Kaymaz", "c": "Roman", "s": "Mizahî Roman", "p": 228, "sec": 21423, "hms": "05:57:03", "y": 2023, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789180845090_b.jpg"}, {"t": "Şeytankaya Tılsımı", "a": "Ahmet Mithat Efendi", "c": "Roman", "s": "Fantastik", "p": 71, "sec": 6330, "hms": "01:45:30", "y": 2021, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786258672299_b.jpg"}, {"t": "Yüksek Şatodaki Adam", "a": "Philip K. Dick", "c": "Roman", "s": "Bilim Kurgu", "p": 312, "sec": 35165, "hms": "09:46:05", "y": 2025, "pub": "İthaki Yayınları", "src": "Storytel", "img": "9789181282467_b.jpg"}, {"t": "Özgürlük Yanılsaması: Marx Ve Rousseau", "a": "Yıldız Silier", "c": "Kurgu Dışı", "s": "Siyaset & Toplum", "p": 160, "sec": 17214, "hms": "04:46:54", "y": 2021, "pub": "Yordam Kitap", "src": "Storytel", "img": "9786051727967_b.jpg"}, {"t": "Bakele", "a": "Sezgin Kaymaz", "c": "Roman", "s": "Gizem & Suç", "p": 192, "sec": 16307, "hms": "04:31:47", "y": 2020, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789152165812_b.jpg"}, {"t": "Yaşamın Ucuna Yolculuk", "a": "Tezer Özlü", "c": "Roman", "s": "Çağdaş Roman", "p": 126, "sec": 16454, "hms": "04:34:14", "y": 2022, "pub": "Yapı Kredi Yayınları", "src": "Storytel", "img": "9789178977512_b.jpg"}, {"t": "Roni Başka Bir Hayatta", "a": "Şilan Avcı", "c": "Roman", "s": "Aşk & İlişkiler", "p": 120, "sec": 11050, "hms": "03:04:10", "y": 2022, "pub": "Notabene Yayınları", "src": "Storytel", "img": "9786052603727_b.jpg"}, {"t": "Anarşist Banker", "a": "Fernando Pessoa", "c": "Roman", "s": "Göç & Sürgün", "p": 69, "sec": 3671, "hms": "01:01:11", "y": 2022, "pub": "Sel Yayıncılık", "src": "Storytel", "img": "9786259731131_b.jpg"}, {"t": "Kalk Yerine Yat", "a": "Şermin Yaşar", "c": "Roman", "s": "Çağdaş Roman", "p": 168, "sec": 16913, "hms": "04:41:53", "y": 2025, "pub": "Doğan Kitap", "src": "Storytel", "img": "9786258036787_b.jpg"}, {"t": "Kendine Ait Bir Oda", "a": "Virginia Woolf", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 120, "sec": 16109, "hms": "04:28:29", "y": 2020, "pub": "Kapra Yayıncılık", "src": "Storytel", "img": "9786256162853_b.jpg"}, {"t": "Gölgesizler", "a": "Hasan Ali Toptaş", "c": "Roman", "s": "Çağdaş Roman", "p": 240, "sec": 25800, "hms": "07:10:00", "y": 1995, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV113d450275_b.jpg"}, {"t": "Sonsuzluğa Nokta", "a": "Hasan Ali Toptaş", "c": "Roman", "s": "Çağdaş Roman", "p": 288, "sec": 30960, "hms": "08:36:00", "y": 1993, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELVe9e681125e_b.jpg"}, {"t": "Altı Harfli Bir Tatlı", "a": "Şermin Yaşar", "c": "Roman", "s": "Çağdaş Roman", "p": 248, "sec": 26640, "hms": "07:24:00", "y": 2025, "pub": "Doğan Kitap", "src": "Tahmini (Sayfa)", "img": "ELV3962b5c933_b.jpg"}, {"t": "Eski Filmler - Senaryolar", "a": "Vedat Türkali", "c": "Kurgu Dışı", "s": "Sanat", "p": 432, "sec": 46440, "hms": "12:54:00", "y": 2018, "pub": "Ayrıntı Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV02c0234e17_b.jpg"}, {"t": "Sinekkuşu", "a": "Sandro Veronesi", "c": "Roman", "s": "Çeviri Roman", "p": 336, "sec": 36120, "hms": "10:02:00", "y": 2021, "pub": "Can Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV80ac83dcc5_b.jpg"}, {"t": "Hayatta Kalma Güncesi", "a": "Doris Lessing", "c": "Roman", "s": "Çeviri Roman", "p": 224, "sec": 24060, "hms": "06:41:00", "y": 1974, "pub": "Can Yayınları", "src": "Tahmini (Sayfa)", "img": "ELVd320fdeb60_b.jpg"}, {"t": "Aşkın ve Savaşın Gündüz ve Geceleri", "a": "Eduardo Galeano", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 248, "sec": 26640, "hms": "07:24:00", "y": 1978, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELV3cb762aea9_b.jpg"}, {"t": "Kucaklaşmanın Kitabı", "a": "Eduardo Galeano", "c": "Kurgu Dışı", "s": "Edebiyat & Deneme", "p": 280, "sec": 30060, "hms": "08:21:00", "y": 1989, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELVfd1ad1885a_b.jpg"}, {"t": "Yaratılış (Ateş Anıları 1)", "a": "Eduardo Galeano", "c": "Tarih", "s": "Genel Tarih", "p": 336, "sec": 36120, "hms": "10:02:00", "y": 1982, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELV91d1b26d6a_b.jpg"}, {"t": "Yüzler ve Maskeler (Ateş Anıları 2)", "a": "Eduardo Galeano", "c": "Tarih", "s": "Genel Tarih", "p": 344, "sec": 36960, "hms": "10:16:00", "y": 1984, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELV34776daa95_b.jpg"}, {"t": "Rüzgârın Yüzyılı (Ateş Anıları 3)", "a": "Eduardo Galeano", "c": "Tarih", "s": "Genel Tarih", "p": 368, "sec": 39540, "hms": "10:59:00", "y": 1986, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELVe8c641a815_b.jpg"}, {"t": "Tepetaklak: Tersine Dünya Okulu", "a": "Eduardo Galeano", "c": "Kurgu Dışı", "s": "Siyaset & Toplum", "p": 368, "sec": 39540, "hms": "10:59:00", "y": 1998, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELV3d919adca1_b.jpg"}, {"t": "Kullan-At", "a": "Eduardo Galeano", "c": "Kurgu Dışı", "s": "Siyaset & Toplum", "p": 160, "sec": 17220, "hms": "04:47:00", "y": 2024, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELVead615033d_b.jpg"}, {"t": "Kadınlar", "a": "Eduardo Galeano", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 248, "sec": 26640, "hms": "07:24:00", "y": 2015, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELV1384b7d07c_b.jpg"}, {"t": "Söz Mezbahası", "a": "Eduardo Galeano", "c": "Kurgu Dışı", "s": "Edebiyat & Deneme", "p": 160, "sec": 17220, "hms": "04:47:00", "y": 1996, "pub": "Belge Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV957dfad240_b.jpg"}, {"t": "Zamanın Ağızları", "a": "Eduardo Galeano", "c": "Kurgu Dışı", "s": "Edebiyat & Deneme", "p": 368, "sec": 39540, "hms": "10:59:00", "y": 2004, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELV563e393fb5_b.jpg"}, {"t": "Aynalar", "a": "Eduardo Galeano", "c": "Tarih", "s": "Genel Tarih", "p": 376, "sec": 40380, "hms": "11:13:00", "y": 2008, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELV0f982367c0_b.jpg"}, {"t": "Ve Günler Yürümeye Başladı", "a": "Eduardo Galeano", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 416, "sec": 44700, "hms": "12:25:00", "y": 2011, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELVdf28a849f8_b.jpg"}, {"t": "Kitaplardan Kurtulabileceğinizi Sanmayın", "a": "Jean-Claude Carrière, Umberto Eco", "c": "Kurgu Dışı", "s": "Edebiyat & Deneme", "p": 320, "sec": 34380, "hms": "09:33:00", "y": 2009, "pub": "Can Yayınları", "src": "Tahmini (Sayfa)", "img": "ELVb09f310b2c_b.jpg"}, {"t": "Meselenin Özü", "a": "Graham Greene", "c": "Roman", "s": "Çeviri Roman", "p": 320, "sec": 34380, "hms": "09:33:00", "y": 1948, "pub": "İletişim Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV69eec2f649_b.jpg"}, {"t": "Mümkünatı Yok", "a": "Sinclair Lewis", "c": "Roman", "s": "Çeviri Roman", "p": 448, "sec": 48120, "hms": "13:22:00", "y": 2023, "pub": "İthaki Yayınları", "src": "Tahmini (Sayfa)", "img": "ELVf9597987a7_b.jpg"}, {"t": "Kapı", "a": "Magda Szabó", "c": "Roman", "s": "Çeviri Roman", "p": 264, "sec": 28380, "hms": "07:53:00", "y": 1987, "pub": "Yapı Kredi Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV6863694506_b.jpg"}, {"t": "En Mavi Göz", "a": "Toni Morrison", "c": "Roman", "s": "Çeviri Roman", "p": 216, "sec": 23220, "hms": "06:27:00", "y": 1970, "pub": "Sel Yayıncılık", "src": "Tahmini (Sayfa)", "img": "ELV3ef2c0646d_b.jpg"}, {"t": "Bir Deliler Evinin Yalan Yanlış Anlatılan Kısa Tarihi", "a": "Ayfer Tunç", "c": "Roman", "s": "Çağdaş Roman", "p": 492, "sec": 52860, "hms": "14:41:00", "y": 2009, "pub": "Can Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV9e1b38811e_b.jpg"}, {"t": "Kapak Kızı", "a": "Ayfer Tunç", "c": "Roman", "s": "Çağdaş Roman", "p": 296, "sec": 31800, "hms": "08:50:00", "y": 1992, "pub": "Can Yayınları", "src": "Tahmini (Sayfa)", "img": "ELVfe38c4ca4b_b.jpg"}, {"t": "Bahçıvan ve Ölüm", "a": "Georgi Gospodinov", "c": "Roman", "s": "Çeviri Roman", "p": 208, "sec": 22320, "hms": "06:12:00", "y": 2025, "pub": "Metis Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV326acdef7e_b.jpg"}, {"t": "Odysseia", "a": "Homeros", "c": "Klasikler", "s": "Dünya Klasikleri", "p": 456, "sec": 49020, "hms": "13:37:00", "y": 2014, "pub": "Türkiye İş Bankası Kültür Yayınları", "src": "Tahmini (Sayfa)", "img": "ELVaebb5ac465_b.jpg"}, {"t": "Kirpinin Zarafeti", "a": "Muriel Barbery", "c": "Roman", "s": "Çeviri Roman", "p": 344, "sec": 36960, "hms": "10:16:00", "y": 2006, "pub": "Kırmızı Kedi Yayınevi", "src": "Tahmini (Sayfa)", "img": "ELV1a14812c7f_b.jpg"}, {"t": "Osman", "a": "Ayfer Tunç", "c": "Roman", "s": "Çağdaş Roman", "p": 456, "sec": 49020, "hms": "13:37:00", "y": 2020, "pub": "Can Yayınları", "src": "Tahmini (Sayfa)", "img": "ELVf54833cfda_b.jpg"}, {"t": "The Light Between the Leaves: 6 Truths Your Therapist Won't Tell You About Healing Depression and Trauma", "a": "Scott Eilers", "c": "Psikoloji", "s": "Kişisel Gelişim / Travma", "p": 200, "sec": 21480, "hms": "05:58:00", "y": 2026, "pub": "BenBella Books", "src": "Tahmini (Sayfa)", "img": "PSK_EN_246_b.jpg"}, {"t": "The Complexity of Trauma: Jungian and Psychoanalytic Approaches to the Treatment of Trauma", "a": "Luisa Zoppi, Martin Schmidt", "c": "Psikoloji", "s": "Psikanaliz / Travma", "p": 344, "sec": 36960, "hms": "10:16:00", "y": 2024, "pub": "Routledge", "src": "Tahmini (Sayfa)", "img": "PSK_EN_247_b.jpg"}, {"t": "Trauma-Focused Psychodrama Experiential Therapy for Complex PTSD", "a": "Scott Giacomucci", "c": "Psikoloji", "s": "Psikoterapi / Travma", "p": 254, "sec": 27300, "hms": "07:35:00", "y": 2026, "pub": "Routledge", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Creativity and Psychoanalytic Psychotherapy at Times of War, Exile, and Trauma", "a": "Rony Alfandary", "c": "Psikoloji", "s": "Psikanaliz / Travma", "p": 182, "sec": 19560, "hms": "05:26:00", "y": 2024, "pub": "Routledge", "src": "Tahmini (Sayfa)", "img": "PSK_EN_248_b.jpg"}, {"t": "Cognitive Behavior Therapy with Gifted Adults A Guide to Personality, Diagnostics, and the Therapeutic Relationship", "a": "Adriaan Sprey", "c": "Psikoloji", "s": "BDT", "p": 174, "sec": 18720, "hms": "05:12:00", "y": 2025, "pub": "Routledge", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "EMDR, Dissociation, and Beyond Reexamining and Expanding the Frame for Impactful Trauma Treatment", "a": "Jennifer A. Madere, D. Michael Coy", "c": "Psikoloji", "s": "EMDR / Disosiyasyon", "p": 352, "sec": 37800, "hms": "10:30:00", "y": 2026, "pub": "Routledge", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "IFS-Informed EMDR Creative and Collaborative Approaches", "a": "David Polidi", "c": "Psikoloji", "s": "EMDR / IFS", "p": 304, "sec": 32640, "hms": "09:04:00", "y": 2025, "pub": "Routledge", "src": "Tahmini (Sayfa)", "img": "PSK_EN_249_b.jpg"}, {"t": "Unspeakable Stories of Survival and Transformation After Trauma", "a": "Gwen Adshead, Eileen Horne", "c": "Psikoloji", "s": "Travma", "p": 320, "sec": 34380, "hms": "09:33:00", "y": 2026, "pub": "Faber & Faber", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Kayıp Hayaller Kitabı", "a": "Hasan Ali Toptaş", "c": "Roman", "s": "Çağdaş Roman", "p": 312, "sec": 33540, "hms": "09:19:00", "y": 1996, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELVc94a816a45_b.jpg"}, {"t": "Bir Gün Kediler Dünyadan Yok Olsaydı", "a": "Genki Kawamura", "c": "Roman", "s": "Çeviri Roman", "p": 184, "sec": 19740, "hms": "05:29:00", "y": 2021, "pub": "DEX Kitap", "src": "Tahmini (Sayfa)", "img": "ELV7642525043_b.jpg"}, {"t": "Hüznün Fiziği (Hüznün Ekmeği)", "a": "Georgi Gospodinov", "c": "Roman", "s": "Çeviri Roman", "p": 272, "sec": 29220, "hms": "08:07:00", "y": 2017, "pub": "Metis Yayınları", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Heba", "a": "Hasan Ali Toptaş", "c": "Roman", "s": "Çağdaş Roman", "p": 312, "sec": 33540, "hms": "09:19:00", "y": 2013, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV716c5f49e7_b.jpg"}, {"t": "Ben Bir Gürgen Dalıyım", "a": "Hasan Ali Toptaş", "c": "Çocuk & Gençlik", "s": "Çocuk & Gençlik", "p": 112, "sec": 12060, "hms": "03:21:00", "y": 1997, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV50f3475c4c_b.jpg"}, {"t": "Kuşlar Yasına Gider", "a": "Hasan Ali Toptaş", "c": "Roman", "s": "Çağdaş Roman", "p": 248, "sec": 26640, "hms": "07:24:00", "y": 2016, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELVce7fc5bc77_b.jpg"}, {"t": "Bin Hüzünlü Haz", "a": "Hasan Ali Toptaş", "c": "Roman", "s": "Çağdaş Roman", "p": 208, "sec": 22320, "hms": "06:12:00", "y": 1999, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV22602e3a7e_b.jpg"}, {"t": "Harfler ve Notalar", "a": "Hasan Ali Toptaş", "c": "Kurgu Dışı", "s": "Edebiyat & Deneme", "p": 216, "sec": 23220, "hms": "06:27:00", "y": 2007, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV2d1bccaf28_b.jpg"}, {"t": "Uykuların Doğusu", "a": "Hasan Ali Toptaş", "c": "Roman", "s": "Çağdaş Roman", "p": 336, "sec": 36120, "hms": "10:02:00", "y": 2005, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV823c57fde8_b.jpg"}, {"t": "Ölü Zaman Gezginleri", "a": "Hasan Ali Toptaş", "c": "Öykü", "s": "Çağdaş Öykü", "p": 224, "sec": 24060, "hms": "06:41:00", "y": 1993, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "ELV2f109368f6_b.jpg"}, {"t": "Karanlığın Rengi", "a": "Cemil Kavukçu", "c": "Öykü", "s": "Çağdaş Öykü", "p": 104, "sec": 11160, "hms": "03:06:00", "y": 2025, "pub": "Can Yayınları", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Kürklü Kişi", "a": "May Sarton", "c": "Roman", "s": "Çeviri Roman", "p": 76, "sec": 8160, "hms": "02:16:00", "y": 2021, "pub": "Yapı Kredi Yayınları", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Bir Nadir Kitapçının Talihsiz Serüvenleri", "a": "Oliver Darkshire", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 228, "sec": 24480, "hms": "06:48:00", "y": 2025, "pub": "Domingo Yayınevi", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Bildiğin Gibi Değil - 90'larda Güneydoğu'da Çocuk Olmak", "a": "Rojin Canan Akın, Funda Danışman", "c": "Kurgu Dışı", "s": "Siyaset & Toplum", "p": 312, "sec": 33540, "hms": "09:19:00", "y": 2011, "pub": "Metis Yayınları", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Yürümek", "a": "Sevgi Soysal", "c": "Roman", "s": "Toplumsal Roman", "p": 152, "sec": 16320, "hms": "04:32:00", "y": 2004, "pub": "İletişim Yayınları", "src": "Tahmini (Sayfa)", "img": "KITAP9b1508ac94_s.jpg"}, {"t": "Harflere Bölünmüş Zaman", "a": "Ayfer Tunç", "c": "Kurgu Dışı", "s": "Edebiyat & Deneme", "p": 150, "sec": 16140, "hms": "04:29:00", "y": 2007, "pub": "Altıkitap", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Yenişehir'de Bir Öğle Vakti", "a": "Sevgi Soysal", "c": "Roman", "s": "Toplumsal Roman", "p": 272, "sec": 29220, "hms": "08:07:00", "y": 2003, "pub": "İletişim Yayınları", "src": "Tahmini (Sayfa)", "img": "KITAPafcdb96235_b.jpg"}, {"t": "Tante Rosa", "a": "Sevgi Soysal", "c": "Öykü", "s": "Çağdaş Öykü", "p": 106, "sec": 11400, "hms": "03:10:00", "y": 2002, "pub": "İletişim Yayınları", "src": "Tahmini (Sayfa)", "img": "KITAPea09457742_b.jpg"}, {"t": "Don", "a": "Thomas Bernhard", "c": "Roman", "s": "Psikolojik Roman", "p": 256, "sec": 27480, "hms": "07:38:00", "y": 2006, "pub": "Yapı Kredi Yayınları", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Annemin Uyurgezer Geceleri", "a": "Ayfer Tunç", "c": "Roman", "s": "Çağdaş Roman", "p": 440, "sec": 47280, "hms": "13:08:00", "y": 2025, "pub": "Can Yayınları", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Şafak", "a": "Sevgi Soysal", "c": "Roman", "s": "Toplumsal Roman", "p": 229, "sec": 24600, "hms": "06:50:00", "y": 2003, "pub": "İletişim Yayınları", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Yıldırım Bölge Kadınlar Koğuşu", "a": "Sevgi Soysal", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 229, "sec": 24600, "hms": "06:50:00", "y": 2003, "pub": "İletişim Yayınları", "src": "Tahmini (Sayfa)", "img": "KITAP0c2944f5b5_b.jpg"}, {"t": "Sevgi Soysal: Yaşasaydı Aşık Olurdum", "a": "Erdal Doğan", "c": "Biyografi & Anı", "s": "Edebiyatçı Yaşamları", "p": 253, "sec": 27180, "hms": "07:33:00", "y": 2003, "pub": "Everest Yayınları", "src": "Tahmini (Sayfa)", "img": "KITAP8fae6192f2_b.jpg"}, {"t": "There Was Night and There Was Morning", "a": "Sara Sherbill", "c": "Biyografi & Anı", "s": "Yaşam Öyküsü & Anı", "p": 272, "sec": 29220, "hms": "08:07:00", "y": 2024, "pub": "Union Square & Co.", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Die Couch kennt keine Tabus", "a": "Kamyar Nowidi", "c": "Psikoloji", "s": "Psikanaliz", "p": 160, "sec": 17220, "hms": "04:47:00", "y": 2026, "pub": "Herder Verlag", "src": "Tahmini (Sayfa)", "img": ""}, {"t": "Gece Geçen Gemi", "a": "Pınar Eğilmez", "c": "Roman", "s": "Çağdaş Roman", "p": 184, "sec": 17495, "hms": "04:51:35", "y": 2024, "pub": "Karakarga Yayınları", "src": "Storytel", "img": ""}, {"t": "Benim Küçük Şaheserim", "a": "Mert Ofluoğlu", "c": "Roman", "s": "Çağdaş Roman", "p": 152, "sec": 14451, "hms": "04:00:51", "y": 2024, "pub": "Remzi Kitabevi", "src": "Storytel", "img": ""}, {"t": "Elveda Demeden Önce", "a": "Toshikazu Kawaguchi", "c": "Roman", "s": "Fantastik", "p": 168, "sec": 14924, "hms": "04:08:44", "y": 2025, "pub": "Epsilon Yayınevi", "src": "Storytel", "img": ""}, {"t": "Kazancı Yokuşu", "a": "Ferhan Şensoy", "c": "Roman", "s": "Mizahî Roman", "p": 144, "sec": 9981, "hms": "02:46:21", "y": 2021, "pub": "Ortaoyuncular Yayınları", "src": "Storytel", "img": ""}, {"t": "Huzursuz Bir Zihnin Anatomisi", "a": "Mehmet Akif Şen", "c": "Roman", "s": "Psikolojik Roman", "p": 108, "sec": 8846, "hms": "02:27:26", "y": 2026, "pub": "Masa Kitap", "src": "Storytel", "img": ""}, {"t": "Radley Ailesi", "a": "Matt Haig", "c": "Roman", "s": "Fantastik", "p": 352, "sec": 34671, "hms": "09:37:51", "y": 2025, "pub": "Domingo Yayınevi", "src": "Storytel", "img": ""}, {"t": "Kediler Olmasaydı", "a": "Betül Şükür", "c": "Kurgu Dışı", "s": "Genel Kurgu Dışı", "p": 216, "sec": 22387, "hms": "06:13:07", "y": 2025, "pub": "Masa Kitap", "src": "Storytel", "img": ""}, {"t": "Yakup Abla Beni Unutma", "a": "Özlem Ünaldı", "c": "Roman", "s": "Çağdaş Roman", "p": 168, "sec": 16521, "hms": "04:35:21", "y": 2019, "pub": "Çınar Yayınları", "src": "Storytel", "img": ""}, {"t": "Eksik Bir Şey mi Var?", "a": "İrem Yaşar", "c": "Roman", "s": "Çağdaş Roman", "p": 168, "sec": 15648, "hms": "04:20:48", "y": 2022, "pub": "Küsurat Yayınları", "src": "Storytel", "img": ""}, {"t": "Kuşlar Da Gitti", "a": "Yaşar Kemal", "c": "Roman", "s": "Çağdaş Roman", "p": 79, "sec": 9676, "hms": "02:41:16", "y": 2026, "pub": "Yapı Kredi Yayınları", "src": "Storytel", "img": "9789180849784_b.jpg"}, {"t": "Tutunamayanlar", "a": "Oğuz Atay", "c": "Klasikler", "s": "Türk Klasikleri", "p": 724, "sec": 86884, "hms": "24:08:04", "y": 2020, "pub": "İletişim Yayınları", "src": "Storytel", "img": "9789750525728_b.jpg"}, {"t": "Saatleri Ayarlama Enstitüsü", "a": "Ahmet Hamdi Tanpınar", "c": "Klasikler", "s": "Türk Klasikleri", "p": 344, "sec": 47461, "hms": "13:11:01", "y": 2024, "pub": "Dergâh Yayınları", "src": "Storytel", "img": "9786052231401_b.jpg"}, {"t": "Saklı Bahçeler Haritası", "a": "Nermin Yıldırım", "c": "Roman", "s": "Psikolojik Roman", "p": 368, "sec": 38078, "hms": "10:34:38", "y": 2013, "pub": "Doğan Kitap", "src": "Storytel", "img": "9789178977383_b.jpg"}, {"t": "Bir Zamanlar", "a": "Hakan Eren", "c": "Tarih", "s": "Genel Tarih", "p": 232, "sec": 27769, "hms": "07:42:49", "y": 2025, "pub": "Masa Kitap", "src": "Storytel", "img": "9789181280616_b.jpg"}, {"t": "Tarık Akan", "a": "Mustafa Balbay", "c": "Biyografi & Anı", "s": "Sanat İnsanları", "p": 216, "sec": 24356, "hms": "06:45:56", "y": 2021, "pub": "Halk Kitabevi", "src": "Storytel", "img": "9786255578396_b.jpg"}]};
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const totalSlides = slides.length;
+let current = 0;
+
+const btnPrev = document.getElementById('btn-prev');
+const btnNext = document.getElementById('btn-next');
+const counter = document.getElementById('slide-counter');
+const progressFill = document.getElementById('progress-fill');
+const progressTrack = document.getElementById('progress-track');
+const overview = document.getElementById('overview');
+const ovGrid = document.getElementById('ov-grid');
+const tooltip = document.getElementById('tooltip');
+
+function showTip(e, html) {
+  tooltip.innerHTML = html;
+  tooltip.style.opacity = '1';
+  const x = Math.min(window.innerWidth - 270, e.clientX + 14);
+  const y = Math.max(12, e.clientY - 12);
+  tooltip.style.left = x + 'px';
+  tooltip.style.top = y + 'px';
+}
+function hideTip() { tooltip.style.opacity = '0'; }
+
+function goSlide(idx) {
+  idx = Math.max(0, Math.min(totalSlides - 1, idx));
+  slides.forEach((s, i) => {
+    s.classList.remove('active', 'prev');
+    if (i === idx) s.classList.add('active');
+    else if (i < idx) s.classList.add('prev');
+  });
+  current = idx;
+  counter.textContent = (idx + 1) + ' / ' + totalSlides;
+  progressFill.style.width = (((idx + 1) / totalSlides) * 100) + '%';
+  btnPrev.disabled = idx === 0;
+  btnNext.disabled = idx === totalSlides - 1;
+  document.querySelectorAll('.ov-item').forEach((el, i) => el.classList.toggle('current', i === idx));
+  if (idx === 10 && !galleryInitialized) initGallery();
+}
+
+btnPrev.addEventListener('click', () => goSlide(current - 1));
+btnNext.addEventListener('click', () => goSlide(current + 1));
+progressTrack.addEventListener('click', (e) => {
+  const rect = progressTrack.getBoundingClientRect();
+  const ratio = (e.clientX - rect.left) / rect.width;
+  goSlide(Math.floor(ratio * totalSlides));
+});
+
+function toggleOverview(force) {
+  const open = typeof force === 'boolean' ? force : !overview.classList.contains('open');
+  overview.classList.toggle('open', open);
+}
+document.getElementById('btn-grid').addEventListener('click', () => toggleOverview());
+document.getElementById('ov-close').addEventListener('click', () => toggleOverview(false));
+
+function toggleFull() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+document.getElementById('btn-full').addEventListener('click', toggleFull);
+
+// Build overview items
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'ov-item' + (i === 0 ? ' current' : '');
+  b.innerHTML = `<div class="ov-num">SLAYT ${String(i + 1).padStart(2, '0')}</div><div class="ov-name">${s.dataset.title || ''}</div>`;
+  b.addEventListener('click', () => { goSlide(i); toggleOverview(false); });
+  ovGrid.appendChild(b);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.key === 'Escape') { toggleOverview(false); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+    e.preventDefault(); goSlide(current + 1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault(); goSlide(current - 1);
+  } else if (e.key === 'Home') { goSlide(0); }
+  else if (e.key === 'End') { goSlide(totalSlides - 1); }
+  else if (e.key.toLowerCase() === 'g') { toggleOverview(); }
+  else if (e.key.toLowerCase() === 'f') { toggleFull(); }
+});
+
+function fmtTr(n) { return Number(n).toLocaleString('tr-TR'); }
+function fmtTrDec(n, d=1) { return Number(n).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+// === SVG HELPERS ===
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+// === SLIDE 3: HISTOGRAMS ===
+function renderBarHist(containerId, items, color, unitLabel) {
+  const wrap = document.getElementById(containerId);
+  const W = 520, H = 225, padL = 34, padR = 14, padT = 26, padB = 34;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxVal = Math.max(...items.map(d => d.count));
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'svg-chart' });
+
+  // Gridlines
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (chartH / 4) * i;
+    const val = Math.round(maxVal * (1 - i / 4));
+    svg.appendChild(svgEl('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'rgba(246,241,231,0.08)', 'stroke-width': 1 }));
+    const lbl = svgEl('text', { x: padL - 7, y: y + 4, 'text-anchor': 'end', fill: '#8C8172', 'font-size': 10 });
+    lbl.textContent = val;
+    svg.appendChild(lbl);
+  }
+
+  const slot = chartW / items.length;
+  const barW = slot * 0.64;
+  items.forEach((d, i) => {
+    const bh = (d.count / maxVal) * chartH;
+    const x = padL + i * slot + (slot - barW) / 2;
+    const y = padT + chartH - bh;
+    const rect = svgEl('rect', {
+      x, y, width: barW, height: bh, rx: 6, fill: color, opacity: 0.9, style: 'cursor:pointer; transition:opacity .15s;'
+    });
+    const pct = (d.count / DATA.totalBooks * 100);
+    rect.addEventListener('mousemove', e => {
+      rect.setAttribute('opacity', '1');
+      showTip(e, `<strong>${d.label}</strong><br>${d.count} kitap (%${fmtTrDec(pct, 1)})`);
+    });
+    rect.addEventListener('mouseleave', () => { rect.setAttribute('opacity', '0.9'); hideTip(); });
+    svg.appendChild(rect);
+
+    const vtxt = svgEl('text', { x: x + barW / 2, y: y - 6, 'text-anchor': 'middle', fill: '#F6F1E7', 'font-size': 11, 'font-weight': 600 });
+    vtxt.textContent = d.count;
+    svg.appendChild(vtxt);
+
+    const ltxt = svgEl('text', { x: x + barW / 2, y: H - 12, 'text-anchor': 'middle', fill: '#B7AC9A', 'font-size': 10.5 });
+    ltxt.textContent = d.label;
+    svg.appendChild(ltxt);
+  });
+  wrap.appendChild(svg);
+}
+
+renderBarHist('chart-page-hist', DATA.pageHist, '#E2B35A', 'sayfa');
+renderBarHist('chart-dur-hist', DATA.durHist, '#4DA89B', 'saat');
+
+// === SLIDE 5: MONTHLY COMBO CHART ===
+(function renderMonthly() {
+  const wrap = document.getElementById('chart-monthly');
+  const items = DATA.monthly;
+  const W = 1120, H = 290, padL = 42, padR = 52, padT = 28, padB = 34;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const maxB = Math.max(...items.map(d => d.books)) * 1.15;
+  const maxH = Math.max(...items.map(d => d.hours)) * 1.15;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'svg-chart' });
+
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (ch / 4) * i;
+    svg.appendChild(svgEl('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'rgba(246,241,231,0.08)', 'stroke-width': 1 }));
+    const bl = svgEl('text', { x: padL - 8, y: y + 4, 'text-anchor': 'end', fill: '#8C8172', 'font-size': 10.5 });
+    bl.textContent = Math.round(maxB * (1 - i / 4));
+    svg.appendChild(bl);
+    const hl = svgEl('text', { x: W - padR + 8, y: y + 4, 'text-anchor': 'start', fill: '#D96B43', 'font-size': 10.5 });
+    hl.textContent = Math.round(maxH * (1 - i / 4)) + ' sa';
+    svg.appendChild(hl);
+  }
+
+  const slot = cw / items.length;
+  const barW = slot * 0.54;
+  const pts = [];
+
+  items.forEach((d, i) => {
+    const cx = padL + i * slot + slot / 2;
+    const bh = (d.books / maxB) * ch;
+    const bx = cx - barW / 2;
+    const by = padT + ch - bh;
+    const isPeak = d.books === Math.max(...items.map(x => x.books));
+    const rect = svgEl('rect', {
+      x: bx, y: by, width: barW, height: bh, rx: 6,
+      fill: isPeak ? '#E2B35A' : 'rgba(226,179,90,0.48)',
+      style: 'cursor:pointer; transition:fill .15s;'
+    });
+    rect.addEventListener('mousemove', e => {
+      rect.setAttribute('fill', '#E2B35A');
+      showTip(e, `<strong>${d.full} 2026</strong><br>${d.books} kitap<br>${fmtTrDec(d.hours, 1)} saat`);
+    });
+    rect.addEventListener('mouseleave', () => {
+      rect.setAttribute('fill', isPeak ? '#E2B35A' : 'rgba(226,179,90,0.48)');
+      hideTip();
+    });
+    svg.appendChild(rect);
+
+    const btxt = svgEl('text', { x: cx, y: by - 6, 'text-anchor': 'middle', fill: '#F6F1E7', 'font-size': 11, 'font-weight': 600 });
+    btxt.textContent = d.books;
+    svg.appendChild(btxt);
+
+    const mtxt = svgEl('text', { x: cx, y: H - 10, 'text-anchor': 'middle', fill: '#B7AC9A', 'font-size': 11.5 });
+    mtxt.textContent = d.month;
+    svg.appendChild(mtxt);
+
+    const ly = padT + ch - (d.hours / maxH) * ch;
+    pts.push([cx, ly, d]);
+  });
+
+  // Line path
+  const dPath = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  svg.appendChild(svgEl('path', { d: dPath, fill: 'none', stroke: '#D96B43', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+
+  pts.forEach(([x, y, d]) => {
+    const c = svgEl('circle', { cx: x, cy: y, r: 5, fill: '#0E0D0B', stroke: '#D96B43', 'stroke-width': 2.5, style: 'cursor:pointer;' });
+    c.addEventListener('mousemove', e => showTip(e, `<strong>${d.full} 2026</strong><br>${d.books} kitap<br>${fmtTrDec(d.hours, 1)} saat`));
+    c.addEventListener('mouseleave', hideTip);
+    svg.appendChild(c);
+  });
+  wrap.appendChild(svg);
+})();
+
+// === SLIDE 6: WEEKDAY BAR & TIME-OF-DAY BARS ===
+(function renderHabits() {
+  const wWrap = document.getElementById('chart-weekday');
+  const items = DATA.weekday;
+  const W = 400, H = 260, padL = 28, padR = 12, padT = 26, padB = 34;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const maxW = Math.max(...items.map(d => d.books));
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'svg-chart' });
+  const slot = cw / items.length;
+  const barW = slot * 0.62;
+  items.forEach((d, i) => {
+    const bh = (d.books / maxW) * ch;
+    const x = padL + i * slot + (slot - barW) / 2;
+    const y = padT + ch - bh;
+    const isWE = i >= 5;
+    const r = svgEl('rect', {
+      x, y, width: barW, height: bh, rx: 6,
+      fill: isWE ? '#D96B43' : '#E2B35A', opacity: isWE ? 0.96 : 0.72, style: 'cursor:pointer;'
+    });
+    r.addEventListener('mousemove', e => showTip(e, `<strong>${d.full}</strong><br>${d.books} kitap tamamlandı`));
+    r.addEventListener('mouseleave', hideTip);
+    svg.appendChild(r);
+    const vt = svgEl('text', { x: x + barW/2, y: y - 7, 'text-anchor': 'middle', fill: '#F6F1E7', 'font-size': 11, 'font-weight': 600 });
+    vt.textContent = d.books;
+    svg.appendChild(vt);
+    const lt = svgEl('text', { x: x + barW/2, y: H - 11, 'text-anchor': 'middle', fill: isWE ? '#F0936F' : '#B7AC9A', 'font-size': 11, 'font-weight': isWE ? 600 : 400 });
+    lt.textContent = d.day;
+    svg.appendChild(lt);
+  });
+  wWrap.appendChild(svg);
+
+  // Time of day horizontal cards + bars
+  const tWrap = document.getElementById('chart-tod');
+  const maxT = Math.max(...DATA.tod.map(x => x.books));
+  tWrap.innerHTML = DATA.tod.map(d => `
+    <div style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:5px;">
+        <span><span class="dot" style="background:${d.color}"></span><strong>${d.label}</strong></span>
+        <span style="color:#B7AC9A;">${d.books} kitap · <strong style="color:#F6F1E7;">%${fmtTrDec(d.pct, 1)}</strong></span>
+      </div>
+      <div style="height:18px; border-radius:999px; background:rgba(255,255,255,0.06); overflow:hidden;">
+        <div style="height:100%; width:${Math.round(d.books/maxT*100)}%; background:${d.color}; border-radius:999px;"></div>
+      </div>
+    </div>
+  `).join('');
+})();
+
+// === GENERIC HORIZONTAL BAR SVG ===
+function renderHorizBars(containerId, items, valueKey, color, suffix, maxLabelLen = 28) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = '';
+  const rowH = 26, padL = 178, padR = 64, padT = 6, W = 580;
+  const H = padT + items.length * rowH + 6;
+  const maxV = Math.max(...items.map(d => d[valueKey]));
+  const bwMax = W - padL - padR;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'svg-chart' });
+
+  items.forEach((d, i) => {
+    const y = padT + i * rowH;
+    const label = d.author || d.name;
+    const shortL = label.length > maxLabelLen ? label.slice(0, maxLabelLen - 1) + '…' : label;
+    const t = svgEl('text', { x: padL - 10, y: y + 16, 'text-anchor': 'end', fill: i < 3 ? '#F6F1E7' : '#B7AC9A', 'font-size': 11.5, 'font-weight': i < 3 ? 600 : 400 });
+    t.textContent = shortL;
+    svg.appendChild(t);
+
+    const bg = svgEl('rect', { x: padL, y: y + 5, width: bwMax, height: 14, rx: 5, fill: 'rgba(255,255,255,0.05)' });
+    svg.appendChild(bg);
+
+    const w = Math.max(4, (d[valueKey] / maxV) * bwMax);
+    const bar = svgEl('rect', { x: padL, y: y + 5, width: w, height: 14, rx: 5, fill: i === 0 ? '#E2B35A' : color, opacity: i < 3 ? 1 : 0.78, style: 'cursor:pointer;' });
+    bar.addEventListener('mousemove', e => {
+      const extra = d.books !== undefined && d.pages !== undefined
+        ? `<br>${d.books} kitap · ${fmtTr(d.pages)} s. · ${fmtTrDec(d.hours, 1)} sa`
+        : `<br>${fmtTr(d[valueKey])} ${suffix}`;
+      showTip(e, `<strong>${label}</strong>${extra}`);
+    });
+    bar.addEventListener('mouseleave', hideTip);
+    svg.appendChild(bar);
+
+    const valTxt = valueKey === 'hours' ? fmtTrDec(d[valueKey], 1) + suffix : fmtTr(d[valueKey]) + suffix;
+    const vt = svgEl('text', { x: padL + w + 7, y: y + 16, 'text-anchor': 'start', fill: '#F6F1E7', 'font-size': 11, 'font-weight': 600 });
+    vt.textContent = valTxt;
+    svg.appendChild(vt);
+  });
+  wrap.appendChild(svg);
+}
+
+// === SLIDE 7: INTERACTIVE AUTHORS ===
+function drawAuthors(metric) {
+  const map = {
+    books: { data: DATA.authorsBooks, label: 'İlk 12 Yazar — Kitap Sayısı', color: '#E2B35A', suffix: '' },
+    pages: { data: DATA.authorsPages, label: 'İlk 12 Yazar — Toplam Sayfa', color: '#D96B43', suffix: ' s.' },
+    hours: { data: DATA.authorsHours, label: 'İlk 12 Yazar — Toplam Süre (Saat)', color: '#4DA89B', suffix: ' sa' },
+  };
+  const cfg = map[metric];
+  document.getElementById('author-chart-label').textContent = cfg.label;
+  renderHorizBars('chart-authors', cfg.data, metric, cfg.color, cfg.suffix, 24);
+}
+drawAuthors('books');
+document.querySelectorAll('.metric-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.metric-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    drawAuthors(btn.dataset.metric);
+  });
+});
+
+// === SLIDE 8: CATEGORY DONUT + ALT BARS ===
+(function renderCats() {
+  const wrap = document.getElementById('chart-cat-donut');
+  const legend = document.getElementById('cat-legend');
+  const size = 240, cx = size/2, cy = size/2, r = 88, strokeW = 34;
+  const circ = 2 * Math.PI * r;
+  const svg = svgEl('svg', { viewBox: `0 0 ${size} ${size}`, style: 'width:240px; height:240px; flex-shrink:0;' });
+
+  const centerBig = svgEl('text', { x: cx, y: cy - 4, 'text-anchor': 'middle', fill: '#F6F1E7', 'font-size': 26, 'font-weight': 700, 'font-family': 'Playfair Display, serif' });
+  centerBig.textContent = DATA.totalBooks;
+  const centerSub = svgEl('text', { x: cx, y: cy + 16, 'text-anchor': 'middle', fill: '#B7AC9A', 'font-size': 11 });
+  centerSub.textContent = 'Toplam Kitap';
+
+  let offset = 0;
+  const slices = [];
+  DATA.ana.forEach((d, idx) => {
+    const len = (d.books / DATA.totalBooks) * circ;
+    const c = svgEl('circle', {
+      cx, cy, r, fill: 'none', stroke: d.color, 'stroke-width': strokeW,
+      'stroke-dasharray': `${len} ${circ - len}`,
+      'stroke-dashoffset': -offset,
+      transform: `rotate(-90 ${cx} ${cy})`,
+      style: 'cursor:pointer; transition:stroke-width .15s, opacity .15s;'
+    });
+    offset += len;
+
+    const focus = (e) => {
+      slices.forEach((s, j) => s.setAttribute('opacity', j === idx ? '1' : '0.45'));
+      c.setAttribute('stroke-width', strokeW + 6);
+      centerBig.textContent = d.books;
+      centerSub.textContent = `${d.name} (%${fmtTrDec(d.pct, 1)})`;
+      if (e) showTip(e, `<strong>${d.name}</strong><br>${d.books} kitap (%${fmtTrDec(d.pct, 1)})<br>${fmtTr(d.pages)} s. · ${fmtTrDec(d.hours, 1)} sa`);
+    };
+    const reset = () => {
+      slices.forEach(s => { s.setAttribute('opacity', '1'); s.setAttribute('stroke-width', strokeW); });
+      centerBig.textContent = DATA.totalBooks;
+      centerSub.textContent = 'Toplam Kitap';
+      hideTip();
+    };
+    c.addEventListener('mousemove', focus);
+    c.addEventListener('mouseleave', reset);
+    svg.appendChild(c);
+    slices.push(c);
+
+    const li = document.createElement('div');
+    li.className = 'd-leg-item';
+    li.innerHTML = `<span class="d-leg-left"><span class="dot" style="background:${d.color}"></span><span>${d.name}</span></span><span class="d-leg-val">${d.books} <small style="color:#8C8172;font-weight:400">(%${fmtTrDec(d.pct, 1)})</small></span>`;
+    li.addEventListener('mouseenter', () => focus(null));
+    li.addEventListener('mouseleave', reset);
+    legend.appendChild(li);
+  });
+  svg.appendChild(centerBig);
+  svg.appendChild(centerSub);
+  wrap.appendChild(svg);
+
+  renderHorizBars('chart-alt-cats', DATA.alt, 'books', '#4DA89B', '', 22);
+})();
+
+// === SLIDE 9: PUBLISHERS ===
+renderHorizBars('chart-pubs', DATA.pubs, 'books', '#D96B43', '', 24);
+
+// === SLIDE 11: INTERACTIVE GALLERY ===
+let galleryInitialized = false;
+function initGallery() {
+  galleryInitialized = true;
+  const search = document.getElementById('gal-search');
+  const cat = document.getElementById('gal-cat');
+  const sort = document.getElementById('gal-sort');
+  const count = document.getElementById('gal-count');
+  const grid = document.getElementById('gal-grid');
+
+  function render() {
+    const q = search.value.trim().toLocaleLowerCase('tr-TR');
+    const cVal = cat.value;
+    let list = DATA.gallery.filter(b => {
+      if (cVal && b.c !== cVal) return false;
+      if (q && !(b.t + ' ' + b.a + ' ' + b.pub + ' ' + b.s).toLocaleLowerCase('tr-TR').includes(q)) return false;
+      return true;
+    });
+    const sVal = sort.value;
+    if (sVal === 'pages-desc') list.sort((a, b) => b.p - a.p);
+    else if (sVal === 'sec-desc') list.sort((a, b) => b.sec - a.sec);
+    else if (sVal === 'pages-asc') list.sort((a, b) => a.p - b.p);
+    else if (sVal === 'title-asc') list.sort((a, b) => a.t.localeCompare(b.t, 'tr-TR'));
+
+    count.textContent = list.length + ' kitap';
+    const frag = document.createDocumentFragment();
+    list.forEach(b => {
+      const card = document.createElement('div');
+      card.className = 'gal-card';
+      const safeTitle = b.t.replace(/"/g, '&quot;');
+      const coverHtml = b.img
+        ? `<img src="kapaklar/${b.img}" alt="${safeTitle}" loading="lazy" onerror="this.onerror=null;this.src='${DATA.githubCoverBase}${b.img}'">`
+        : `<div class="gal-typo-cover"><strong>${b.t}</strong><span>${b.a}</span></div>`;
+      card.innerHTML = `
+        <div class="gal-cover-box">${coverHtml}</div>
+        <div class="gal-meta">
+          <div class="gal-title" title="${safeTitle}">${b.t}</div>
+          <div class="gal-author">${b.a}</div>
+          <div class="gal-sub">${b.p} s. · ${b.hms.slice(0,5)}</div>
+        </div>`;
+      frag.appendChild(card);
+    });
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+  }
+  search.addEventListener('input', render);
+  cat.addEventListener('change', render);
+  sort.addEventListener('change', render);
+  render();
+}
+
+// Initialize state
+goSlide(0);
+</script>
+</body>
+</html>
